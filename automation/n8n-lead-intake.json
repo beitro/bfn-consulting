@@ -1,0 +1,466 @@
+{
+  "name": "Dynamic Advisory — Automated Client Lead Intake & Priority Routing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dinamis-lead-intake",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {
+          "ignoreBots": true,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, Authorization"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "webhook-lead-intake",
+      "name": "Webhook (Website Diagnostic Intake)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        360
+      ],
+      "webhookId": "a7f3c8e2-9d41-4b6a-8c1e-2f5a9d7b3e01"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-lead-id",
+              "name": "lead_id",
+              "value": "={{ 'DIN-' + ($execution.id || 'RUN') + '-' + Date.now().toString(36).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-submitted-at",
+              "name": "submitted_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-full-name",
+              "name": "full_name",
+              "value": "={{ String($json.body?.full_name ?? $json.body?.name ?? $json.full_name ?? $json.name ?? 'Prospek Baru').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-email",
+              "name": "email",
+              "value": "={{ String($json.body?.email ?? $json.email ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-whatsapp",
+              "name": "whatsapp",
+              "value": "={{ String($json.body?.whatsapp ?? $json.body?.phone ?? $json.whatsapp ?? $json.phone ?? '').replace(/[^0-9+]/g, '').replace(/^0/, '+62') }}",
+              "type": "string"
+            },
+            {
+              "id": "field-company-name",
+              "name": "company_name",
+              "value": "={{ String($json.body?.company_name ?? $json.body?.company ?? $json.company_name ?? $json.company ?? 'Individu / Solo').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-role-title",
+              "name": "role_title",
+              "value": "={{ String($json.body?.role ?? $json.body?.title ?? $json.role ?? 'Founder / Pimpinan').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-entity-category",
+              "name": "entity_category",
+              "value": "={{ ['orang', 'individual', 'solo', 'founder'].includes(String($json.body?.entity_type ?? $json.body?.category ?? $json.entity_type ?? '').toLowerCase()) ? 'Orang (Individu)' : 'Badan (Organisasi)' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-segment-tier",
+              "name": "segment_tier",
+              "value": "={{ (() => { const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 1); const size = Number.isFinite(team) && team > 0 ? team : 1; if (seg.includes('enterprise') || seg.includes('korporasi') || size >= 250) return 'Enterprise'; if (seg.includes('mid') || seg.includes('pt') || seg.includes('scale') || size >= 30) return 'PT / Mid-Market'; if (seg.includes('umkm') || seg.includes('cv') || size >= 5) return 'UMKM / CV'; if (seg.includes('yayasan') || seg.includes('institusi') || seg.includes('pendidikan')) return 'Yayasan / Institusi'; if (seg.includes('exec') || seg.includes('direktur') || seg.includes('c-level')) return 'Executive'; return 'Solo Founder'; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-team-size",
+              "name": "team_size",
+              "value": "={{ (() => { const t = Number($json.body?.team_size ?? $json.team_size ?? 1); return Number.isFinite(t) && t > 0 ? t : 1; })() }}",
+              "type": "number"
+            },
+            {
+              "id": "field-diagnostic-score",
+              "name": "diagnostic_score",
+              "value": "={{ (() => { const raw = $json.body?.diagnostic_score ?? $json.body?.score ?? $json.diagnostic_score ?? $json.score; const parsed = parseFloat(String(raw ?? '100').replace('%', '').trim()); return Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100; })() }}",
+              "type": "number"
+            },
+            {
+              "id": "field-primary-bottleneck",
+              "name": "primary_bottleneck",
+              "value": "={{ String($json.body?.primary_bottleneck ?? $json.body?.pain_point ?? $json.primary_bottleneck ?? 'Proses manual & visibilitas operasional').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-is-enterprise",
+              "name": "is_enterprise",
+              "value": "={{ (() => { const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 0); return seg.includes('enterprise') || seg.includes('korporasi') || (Number.isFinite(team) && team >= 250); })() }}",
+              "type": "boolean"
+            },
+            {
+              "id": "field-lead-tier",
+              "name": "lead_tier",
+              "value": "={{ (() => { const raw = $json.body?.diagnostic_score ?? $json.body?.score ?? $json.diagnostic_score ?? $json.score; const parsed = parseFloat(String(raw ?? '100').replace('%', '').trim()); const score = Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100; const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 0); const isEnt = seg.includes('enterprise') || seg.includes('korporasi') || (Number.isFinite(team) && team >= 250); return (score < 60 || isEnt) ? 'HIGH_PRIORITY' : 'STANDARD'; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-recommended-service",
+              "name": "recommended_service",
+              "value": "={{ (() => { const raw = $json.body?.diagnostic_score ?? $json.body?.score ?? $json.diagnostic_score ?? $json.score; const parsed = parseFloat(String(raw ?? '100').replace('%', '').trim()); const score = Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100; const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 0); const isEnt = seg.includes('enterprise') || seg.includes('korporasi') || (Number.isFinite(team) && team >= 250); if (isEnt) return 'Tier 1: Divisional Efficiency Audit -> Tier 2 Pilot Transformation'; if (score < 40) return 'Tier 1: Rapid Efficiency Diagnostic (Urgent Track) -> Tier 2 Automation Sprint'; return 'Tier 1: Rapid Efficiency Diagnostic (7-14 Hari Kerja)'; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-sla-hours",
+              "name": "sla_response_hours",
+              "value": "={{ (() => { const raw = $json.body?.diagnostic_score ?? $json.body?.score ?? $json.diagnostic_score ?? $json.score; const parsed = parseFloat(String(raw ?? '100').replace('%', '').trim()); const score = Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100; const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 0); const isEnt = seg.includes('enterprise') || seg.includes('korporasi') || (Number.isFinite(team) && team >= 250); return (score < 60 || isEnt) ? 2 : 24; })() }}",
+              "type": "number"
+            },
+            {
+              "id": "field-source-url",
+              "name": "source_url",
+              "value": "={{ String($json.body?.source_url ?? $json.source_url ?? 'https://dynamicadvisory.example/diagnostic').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "set-normalize-lead",
+      "name": "Set / Normalize Lead Tier",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-score-lt-60",
+              "leftValue": "={{ $json.diagnostic_score }}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            },
+            {
+              "id": "cond-is-enterprise",
+              "leftValue": "={{ $json.is_enterprise }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "if-high-priority",
+      "name": "IF High-Priority (Score < 60% or Enterprise)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#dinamis-high-priority-leads"
+        },
+        "messageType": "text",
+        "text": "={{ `🚨 *HIGH-PRIORITY LEAD INTAKE* (${$json.lead_id})\\n• *Nama:* ${$json.full_name} (${$json.role_title})\\n• *Organisasi:* ${$json.company_name} [${$json.entity_category} — ${$json.segment_tier}, ${$json.team_size} orang]\\n• *Skor Diagnostik:* *${$json.diagnostic_score}%* | Enterprise: ${$json.is_enterprise ? 'YA' : 'TIDAK'}\\n• *Bottleneck Utama:* ${$json.primary_bottleneck}\\n• *Rekomendasi:* ${$json.recommended_service}\\n• *Kontak:* WA ${$json.whatsapp || '-'} | Email ${$json.email || '-'}\\n• *Target SLA Respon:* < ${$json.sla_response_hours} Jam (Gunakan Template WA1)` }}",
+        "otherOptions": {
+          "mrkdwn": true,
+          "unfurl_links": false
+        }
+      },
+      "id": "slack-notify-priority",
+      "name": "Notify Slack (High-Priority)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        200
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "dinamis-slack-api",
+          "name": "Dynamic Slack Bot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $env.DYNAMIC_TELEGRAM_CHAT_ID || 'REPLACE_WITH_TELEGRAM_CHAT_ID' }}",
+        "text": "={{ `<b>🚨 HIGH-PRIORITY LEAD — Dynamic Advisory</b>\\n<b>ID:</b> ${$('Set / Normalize Lead Tier').item.json.lead_id}\\n<b>Prospek:</b> ${$('Set / Normalize Lead Tier').item.json.full_name} (${$('Set / Normalize Lead Tier').item.json.role_title})\\n<b>Perusahaan:</b> ${$('Set / Normalize Lead Tier').item.json.company_name}\\n<b>Segmen:</b> ${$('Set / Normalize Lead Tier').item.json.entity_category} — ${$('Set / Normalize Lead Tier').item.json.segment_tier}\\n<b>Skor Diagnostik:</b> ${$('Set / Normalize Lead Tier').item.json.diagnostic_score}%\\n<b>Bottleneck:</b> ${$('Set / Normalize Lead Tier').item.json.primary_bottleneck}\\n<b>Kontak:</b> ${$('Set / Normalize Lead Tier').item.json.whatsapp || $('Set / Normalize Lead Tier').item.json.email}\\n<b>Action:</b> Hubungi &lt; ${$('Set / Normalize Lead Tier').item.json.sla_response_hours} jam dengan Template WA1.` }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "telegram-notify-priority",
+      "name": "Notify Telegram (Principal Alert)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1340,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "dinamis-telegram-api",
+          "name": "Dynamic Principal Telegram Bot"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DYNAMIC_TASK_API_URL || 'https://api.dynamicadvisory.id/v1/crm/tasks' }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Idempotency-Key",
+              "value": "={{ $('Set / Normalize Lead Tier').item.json.lead_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ idempotency_key: $('Set / Normalize Lead Tier').item.json.lead_id, title: '[PRIORITY <2H] Discovery Follow-up: ' + $('Set / Normalize Lead Tier').item.json.company_name + ' (' + $('Set / Normalize Lead Tier').item.json.diagnostic_score + '%)', priority: 'HIGH', sla_hours: 2, due_at: $now.plus({ hours: 2 }).toISO(), assignee_role: 'Principal Consultant', playbook_template: 'WA1 — Post-Diagnostic Fast-Track', lead: { lead_id: $('Set / Normalize Lead Tier').item.json.lead_id, full_name: $('Set / Normalize Lead Tier').item.json.full_name, role_title: $('Set / Normalize Lead Tier').item.json.role_title, company_name: $('Set / Normalize Lead Tier').item.json.company_name, email: $('Set / Normalize Lead Tier').item.json.email, whatsapp: $('Set / Normalize Lead Tier').item.json.whatsapp, entity_category: $('Set / Normalize Lead Tier').item.json.entity_category, segment_tier: $('Set / Normalize Lead Tier').item.json.segment_tier, team_size: $('Set / Normalize Lead Tier').item.json.team_size, diagnostic_score: $('Set / Normalize Lead Tier').item.json.diagnostic_score, is_enterprise: $('Set / Normalize Lead Tier').item.json.is_enterprise, primary_bottleneck: $('Set / Normalize Lead Tier').item.json.primary_bottleneck, recommended_service: $('Set / Normalize Lead Tier').item.json.recommended_service } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "task-create-priority",
+      "name": "Create Follow-up Task (High-Priority)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        200
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', lead_id: $('Set / Normalize Lead Tier').item.json.lead_id, lead_tier: 'HIGH_PRIORITY', priority_fast_track: true, diagnostic_score: $('Set / Normalize Lead Tier').item.json.diagnostic_score, segment_tier: $('Set / Normalize Lead Tier').item.json.segment_tier, recommended_service: $('Set / Normalize Lead Tier').item.json.recommended_service, sla_response_hours: 2, message: 'Hasil diagnostik Anda menunjukkan potensi peningkatan efisiensi signifikan. Jalur Fast-Track aktif—Prinsipal Dynamic Advisory akan menghubungi Anda dalam < 2 jam kerja.', next_step_url: 'https://dynamicadvisory.example/book-discovery?tier=fast-track&lead=' + encodeURIComponent($('Set / Normalize Lead Tier').item.json.lead_id) }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-high-priority",
+      "name": "Respond to Webhook (High-Priority)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1860,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DYNAMIC_TASK_API_URL || 'https://api.dynamicadvisory.id/v1/crm/tasks' }}",
+        "authentication": "none",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Idempotency-Key",
+              "value": "={{ $json.lead_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ idempotency_key: $json.lead_id, title: '[STANDARD 24H] Diagnostic Nurture: ' + $json.company_name + ' (' + $json.diagnostic_score + '%)', priority: 'STANDARD', sla_hours: 24, due_at: $now.plus({ hours: 24 }).toISO(), assignee_role: 'Sales Specialist', playbook_template: 'E1 / Standard Diagnostic Breakdown', lead: { lead_id: $json.lead_id, full_name: $json.full_name, role_title: $json.role_title, company_name: $json.company_name, email: $json.email, whatsapp: $json.whatsapp, entity_category: $json.entity_category, segment_tier: $json.segment_tier, team_size: $json.team_size, diagnostic_score: $json.diagnostic_score, is_enterprise: $json.is_enterprise, primary_bottleneck: $json.primary_bottleneck, recommended_service: $json.recommended_service } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "task-create-standard",
+      "name": "Create Follow-up Task (Standard)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1080,
+        520
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', lead_id: $('Set / Normalize Lead Tier').item.json.lead_id, lead_tier: 'STANDARD', priority_fast_track: false, diagnostic_score: $('Set / Normalize Lead Tier').item.json.diagnostic_score, segment_tier: $('Set / Normalize Lead Tier').item.json.segment_tier, recommended_service: $('Set / Normalize Lead Tier').item.json.recommended_service, sla_response_hours: 24, message: 'Terima kasih telah menyelesaikan Dinamis Operational Velocity Diagnostic. Ringkasan skor dan rekomendasi telah dicatat—tim konsultan kami siap berdiskusi pada Sesi Pemetaan 20 Menit.', next_step_url: 'https://dynamicadvisory.example/book-discovery?tier=standard&lead=' + encodeURIComponent($('Set / Normalize Lead Tier').item.json.lead_id) }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-standard",
+      "name": "Respond to Webhook (Standard)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1340,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Website Diagnostic Intake)": {
+      "main": [
+        [
+          {
+            "node": "Set / Normalize Lead Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set / Normalize Lead Tier": {
+      "main": [
+        [
+          {
+            "node": "IF High-Priority (Score < 60% or Enterprise)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF High-Priority (Score < 60% or Enterprise)": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack (High-Priority)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Follow-up Task (Standard)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Slack (High-Priority)": {
+      "main": [
+        [
+          {
+            "node": "Notify Telegram (Principal Alert)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Telegram (Principal Alert)": {
+      "main": [
+        [
+          {
+            "node": "Create Follow-up Task (High-Priority)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Follow-up Task (High-Priority)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook (High-Priority)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Follow-up Task (Standard)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook (Standard)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

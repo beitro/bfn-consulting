@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="id" data-type="software" data-site-kind="software" data-radius="soft" data-motion="fluid">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#07090d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>BFN Consulting — Beyond Frame NextGen Corp</title>
+    <meta
+      name="description"
+      content="Business efficiency and dynamic operations consultancy for founders and organizations."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#utama" data-i18n="skip">Lompat ke konten utama</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#beranda" aria-label="BFN Consulting — Beyond Frame NextGen Corp">
+          <img class="brand-logo-img" data-logo-slot src="assets/bfn-logo.png" alt="BFN Logo" width="32" height="32" />
+          <span class="brand-name">BFN</span>
+          <span class="brand-tag">Consulting</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="#langkah" data-i18n="nav_steps">Langkah</a>
+          <a href="#profil" data-i18n="nav_about">Profil</a>
+          <a href="#portofolio" data-i18n="nav_portfolio">Portofolio</a>
+          <a href="#arsitektur" data-i18n="nav_arch">Arsitektur</a>
+          <a href="#diagnostik" data-i18n="nav_diag">Diagnostik</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn is-active" data-lang="id">ID</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#konsultasi" data-i18n="nav_cta">Jadwalkan Sesi</a>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-menu" hidden>
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-head">
+          <span class="brand-name">BFN Consulting</span>
+          <button class="menu-close" id="menu-close" type="button" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="lang-switch lang-switch-mobile" role="group" aria-label="Language switcher mobile">
+          <button type="button" class="lang-btn is-active" data-lang="id">Bahasa Indonesia</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+        <nav class="mobile-nav" aria-label="Navigasi seluler">
+          <a href="#langkah" data-i18n="nav_steps">Langkah</a>
+          <a href="#profil" data-i18n="nav_about">Profil</a>
+          <a href="#portofolio" data-i18n="nav_portfolio">Portofolio</a>
+          <a href="#arsitektur" data-i18n="nav_arch">Arsitektur</a>
+          <a href="#diagnostik" data-i18n="nav_diag">Diagnostik</a>
+          <a href="#konsultasi" data-i18n="nav_book">Konsultasi</a>
+        </nav>
+      </div>
+    </div>
+
+    <main id="utama">
+      <!-- HERO: Concise thesis + interactive telemetry -->
+      <section class="hero" id="beranda" data-enter>
+        <canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero_title">
+              Rapikan alur kerja, percepat keputusan, dan biarkan sistem bekerja untuk tim Anda.
+            </h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              Kami mendampingi founder dan perusahaan yang ingin lepas dari kerja manual berulang. Mulai dari memetakan masalah sampai membangun otomasi yang sepenuhnya Anda pegang.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#diagnostik" data-i18n="hero_cta1">Cek Skor Tim Anda</a>
+              <a class="btn btn-ghost" href="#langkah" data-i18n="hero_cta2">Lihat Cara Kerjanya</a>
+            </div>
+            <dl class="hero-facts">
+              <div>
+                <dt data-i18n="fact1_k">Prinsip</dt>
+                <dd data-i18n="fact1_v">Bereskan alur dulu, baru otomasi</dd>
+              </div>
+              <div>
+                <dt data-i18n="fact2_k">Aset</dt>
+                <dd data-i18n="fact2_v">Semua kode &amp; SOP milik Anda</dd>
+              </div>
+              <div>
+                <dt data-i18n="fact3_k">Privasi</dt>
+                <dd data-i18n="fact3_v">Data terisolasi, patuh UU PDP</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="app-frame" aria-label="Simulasi telemetri operasi">
+            <div class="app-frame-bar">
+              <div class="app-frame-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="app-frame-title" data-i18n="sim_bar">SIMULASI ILUSTRATIF // OPS</span>
+              <div class="segment-pill" role="tablist" aria-label="Simulasi segmen">
+                <button
+                  type="button"
+                  class="segment-pill-btn is-active"
+                  data-sim-mode="badan"
+                  role="tab"
+                  aria-selected="true"
+                  data-i18n="seg_org"
+                >
+                  Badan Usaha
+                </button>
+                <button
+                  type="button"
+                  class="segment-pill-btn"
+                  data-sim-mode="orang"
+                  role="tab"
+                  aria-selected="false"
+                  data-i18n="seg_ind"
+                >
+                  Individu
+                </button>
+              </div>
+            </div>
+
+            <div class="app-frame-body">
+              <div class="telemetry-row">
+                <div class="telemetry-metric">
+                  <span class="telemetry-label" data-i18n="sim_k1">Siklus Keputusan (Contoh)</span>
+                  <strong class="telemetry-val" id="sim-decision">5 hari → 6 jam</strong>
+                  <span class="telemetry-sub" id="sim-decision-sub">Alur persetujuan ringkas</span>
+                </div>
+                <div class="telemetry-metric">
+                  <span class="telemetry-label" data-i18n="sim_k2">Beban Manual (Contoh)</span>
+                  <strong class="telemetry-val accent" id="sim-manual">18 jam/mgg</strong>
+                  <span class="telemetry-sub" id="sim-manual-sub">Dialihkan ke otomasi</span>
+                </div>
+              </div>
+
+              <div class="pipeline-diagram">
+                <div class="pipe-node">
+                  <span class="pipe-tag">INPUT</span>
+                  <span class="pipe-name" id="sim-input">ERP, WA &amp; Sheet Terpisah</span>
+                </div>
+                <div class="pipe-connector" aria-hidden="true">
+                  <span class="pipe-pulse"></span>
+                </div>
+                <div class="pipe-node pipe-node-core">
+                  <span class="pipe-tag">DIAGNOSIS</span>
+                  <span class="pipe-name" id="sim-core">Audit + SOP Baru</span>
+                </div>
+                <div class="pipe-connector" aria-hidden="true">
+                  <span class="pipe-pulse"></span>
+                </div>
+                <div class="pipe-node">
+                  <span class="pipe-tag">OUTPUT</span>
+                  <span class="pipe-name" id="sim-output">Workflow + KPI Live</span>
+                </div>
+              </div>
+
+              <div class="comparison-strip">
+                <div class="comp-item">
+                  <span class="comp-label" data-i18n="comp1_k">SaaS Generik</span>
+                  <span class="comp-desc" data-i18n="comp1_v">Menambah aplikasi di atas proses macet.</span>
+                </div>
+                <div class="comp-item comp-item-highlight">
+                  <span class="comp-label">BFN Consulting</span>
+                  <span class="comp-desc" data-i18n="comp2_v">Benahi akar alur kerja, lalu otomasi.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT STEPS: What prospective clients actually need, step by step -->
+      <section class="section" id="langkah">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="steps_title">Alur kerja kita, dari obrolan pertama sampai sistem jalan.</h2>
+            <p class="section-sub" data-i18n="steps_sub">
+              Jelas di setiap tahap, jadi Anda selalu tahu apa yang sedang dikerjakan dan hasilnya.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-item">
+              <span class="step-num">STEP 01</span>
+              <h3 data-i18n="s1_t">Cek Skor (3 Menit)</h3>
+              <p data-i18n="s1_d">Jawab 6 pertanyaan singkat untuk lihat di mana waktu tim paling banyak habis.</p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">STEP 02</span>
+              <h3 data-i18n="s2_t">Ngobrol Fokus (20 Menit)</h3>
+              <p data-i18n="s2_d">Kita bahas konteks bisnis Anda, targetnya, dan langkah paling masuk akal.</p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">STEP 03</span>
+              <h3 data-i18n="s3_t">Audit Lapangan (7–14 Hari)</h3>
+              <p data-i18n="s3_d">Kami petakan proses yang macet dan susun rencana perbaikan 90 hari.</p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">STEP 04</span>
+              <h3 data-i18n="s4_t">Bangun &amp; Otomasi (4–6 Mgg)</h3>
+              <p data-i18n="s4_d">SOP dirapikan, alat kerja disambungkan, dan agen AI diuji langsung di tim.</p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">STEP 05</span>
+              <h3 data-i18n="s5_t">Serah Terima Penuh</h3>
+              <p data-i18n="s5_d">Tim Anda kami latih sampai mandiri. Semua kode, akses, dan SOP jadi milik Anda.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT PROFILE: Beyond Frame NextGen Corp (BFN) + Replaceable Logo -->
+      <section class="section section-alt" id="profil">
+        <div class="wrap">
+          <div class="about-grid">
+            <div class="about-identity">
+              <div class="logo-showcase">
+                <img class="about-logo-img" data-logo-slot src="assets/bfn-logo.png" alt="BFN — Beyond Frame NextGen Corp" width="96" height="96" />
+                <div class="logo-controls">
+                  <span class="mono-label">BEYOND FRAME NEXTGEN CORP (BFN)</span>
+                  <div class="logo-btn-row">
+                    <label class="btn btn-outline btn-sm logo-upload-label">
+                      <input type="file" id="logo-upload-input" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+                      <span data-i18n="logo_replace">Ganti Logo</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="logo-reset-btn" data-i18n="logo_reset">Reset BFN</button>
+                  </div>
+                </div>
+              </div>
+              <h2 class="section-title" data-i18n="about_title">Tentang BFN Corp.</h2>
+              <p class="section-sub" data-i18n="about_lead">
+                BFN Consulting adalah unit konsultansi dari BFN Corp (Beyond Frame NextGen Corp). Kami memetakan akar masalah operasional, merapikan alur kerja, lalu menerapkan otomasi yang benar-benar bisa dipakai dan dimiliki klien.
+              </p>
+            </div>
+
+            <dl class="about-facts">
+              <div>
+                <dt data-i18n="ab1_k">Entitas Induk</dt>
+                <dd>BFN Corp (Beyond Frame NextGen Corp)</dd>
+              </div>
+              <div>
+                <dt data-i18n="ab2_k">Fokus Praktik</dt>
+                <dd data-i18n="ab2_v">Efisiensi Operasi, Redesain SOP &amp; Otomasi AI</dd>
+              </div>
+              <div>
+                <dt data-i18n="ab3_k">Prinsip Utama</dt>
+                <dd data-i18n="ab3_v">Solusi portabel di infrastruktur klien tanpa vendor lock-in</dd>
+              </div>
+              <div>
+                <dt data-i18n="ab4_k">Cakupan Klien</dt>
+                <dd data-i18n="ab4_v">Individu (Founder/Eksekutif) &amp; Badan Usaha (UMKM hingga Korporasi)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO: Real Workspace Products -->
+      <section class="section" id="portofolio">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="port_title">Portofolio produk &amp; sistem yang telah dibangun.</h2>
+            <p class="section-sub" data-i18n="port_sub">
+              Rekam jejak rekayasa sistem operasional, aplikasi lintas platform, dan orkestrasi AI internal.
+            </p>
+          </div>
+
+          <div class="portfolio-grid">
+            <article class="port-item">
+              <div class="port-meta">
+                <span class="mono-label">F&amp;B OPERATIONS</span>
+                <span class="port-tag">Web POS · API · Docker</span>
+              </div>
+              <h3>Gastro Cashier</h3>
+              <p data-i18n="p1_d">Sistem kasir dan operasi dapur terintegrasi dengan PostgreSQL dan skema transaksi teraudit.</p>
+            </article>
+
+            <article class="port-item">
+              <div class="port-meta">
+                <span class="mono-label">MOBILE &amp; FINANCE</span>
+                <span class="port-tag">Expo Android · Web · API</span>
+              </div>
+              <h3>DuaSaku</h3>
+              <p data-i18n="p2_d">Aplikasi Android untuk keuangan pasangan: transaksi bersama, budget bulanan, tagihan, dan catatan. Saat ini tersedia sebagai prerelease.</p>
+            </article>
+
+            <article class="port-item">
+              <div class="port-meta">
+                <span class="mono-label">AI ORCHESTRATION</span>
+                <span class="port-tag">9Router · Ruflo · Paperclip</span>
+              </div>
+              <h3>Hermes Prime</h3>
+              <p data-i18n="p3_d">Mesin orkestrasi perusahaan AI 17-peran untuk otomasi riset, engineering, dan eksekusi bisnis.</p>
+            </article>
+
+            <article class="port-item">
+              <div class="port-meta">
+                <span class="mono-label">CONSULTING ENGINE</span>
+                <span class="port-tag">Diagnostic · n8n Webhook</span>
+              </div>
+              <h3>Dynamic Intake Engine</h3>
+              <p data-i18n="p4_d">Alat penilaian kesiapan operasi 6 dimensi yang terhubung langsung ke pipeline intake n8n.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE: Interactive 3-Layer Stack -->
+      <section class="section section-alt" id="arsitektur">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="arch_title">Arsitektur sistem yang kami gunakan.</h2>
+            <p class="section-sub" data-i18n="arch_sub">
+              Dirancang modular, portabel, dan patuh regulasi data agar seluruh aset tetap berada di kendali klien.
+            </p>
+          </div>
+
+          <div class="arch-layout">
+            <div class="arch-layers" role="tablist" aria-label="Layer arsitektur">
+              <button type="button" class="arch-layer-btn is-active" data-arch="interface" role="tab" aria-selected="true">
+                <span class="mono-label">LAYER 01</span>
+                <strong data-i18n="ar1_t">Interface &amp; Intake</strong>
+              </button>
+              <button type="button" class="arch-layer-btn" data-arch="orchestration" role="tab" aria-selected="false">
+                <span class="mono-label">LAYER 02</span>
+                <strong data-i18n="ar2_t">Orchestration &amp; AI</strong>
+              </button>
+              <button type="button" class="arch-layer-btn" data-arch="sovereignty" role="tab" aria-selected="false">
+                <span class="mono-label">LAYER 03</span>
+                <strong data-i18n="ar3_t">Data &amp; Sovereignty</strong>
+              </button>
+            </div>
+
+            <div class="arch-detail" id="arch-detail">
+              <span class="mono-label" id="arch-badge">LAYER 01 // INTERFACE &amp; INTAKE</span>
+              <h3 id="arch-heading">Titik Masuk Klien &amp; Diagnostik Cepat</h3>
+              <p id="arch-desc">
+                Antarmuka web responsif (HTML/CSS/JS atau React/Expo) yang mengumpulkan metrik kesiapan operasi dan meneruskan brief terstruktur via webhook terenkripsi.
+              </p>
+              <dl class="arch-specs">
+                <div>
+                  <dt data-i18n="ar_stack">Teknologi Inti</dt>
+                  <dd id="arch-stack">Web App, REST/Webhook API, Form Validation</dd>
+                </div>
+                <div>
+                  <dt data-i18n="ar_sec">Batas Keamanan</dt>
+                  <dd id="arch-sec">Validasi skema input, CORS terkontrol, &amp; zero hardcoded secrets</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICE TIERS: Concise -->
+      <section class="section" id="layanan">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="tiers_title">Pilihan paket konsultasi.</h2>
+            <p class="section-sub" data-i18n="tiers_sub">
+              Mulai dari audit cepat hingga transformasi penuh tanpa ketergantungan vendor.
+            </p>
+          </div>
+
+          <div class="tiers-grid">
+            <article class="tier-card">
+              <div class="tier-top">
+                <span class="tier-badge" data-i18n="t1_b">Tier 1 · 7–14 Hari Kerja</span>
+                <h3>Rapid Efficiency Diagnostic</h3>
+                <p class="tier-desc" data-i18n="t1_d">Audit proses untuk menemukan kebocoran biaya dan prioritas perbaikan.</p>
+              </div>
+              <div class="tier-price">
+                <span data-i18n="t1_p">Mulai IDR 7,5 Jt</span>
+                <small data-i18n="t1_ps">Individu / UMKM · Korporasi mulai IDR 25 Jt</small>
+              </div>
+              <ul class="tier-list">
+                <li data-i18n="t1_l1">Peta Proses &amp; Bottleneck</li>
+                <li data-i18n="t1_l2">Scorecard Efisiensi Biaya</li>
+                <li data-i18n="t1_l3">Blueprint To-Be &amp; Roadmap 90 Hari</li>
+              </ul>
+              <button type="button" class="btn btn-outline tier-select-btn" data-tier="diagnostic-sprint" data-i18n="t1_btn">
+                Pilih Tier 1
+              </button>
+            </article>
+
+            <article class="tier-card tier-card-featured">
+              <div class="tier-top">
+                <span class="tier-badge tier-badge-accent" data-i18n="t2_b">Tier 2 · 4–6 Minggu</span>
+                <h3>Dynamic Ops &amp; Automation Sprint</h3>
+                <p class="tier-desc" data-i18n="t2_d">Perancangan ulang SOP, integrasi workflow, AI internal, dan serah terima penuh.</p>
+              </div>
+              <div class="tier-price">
+                <span data-i18n="t2_p">Mulai IDR 25 Jt</span>
+                <small data-i18n="t2_ps">Menengah · Korporasi mulai IDR 140 Jt</small>
+              </div>
+              <ul class="tier-list">
+                <li data-i18n="t2_l1">Redesain SOP &amp; Alur Keputusan</li>
+                <li data-i18n="t2_l2">Otomasi Workflow &amp; API</li>
+                <li data-i18n="t2_l3">Dashboard KPI &amp; 14 Hari Hypercare</li>
+              </ul>
+              <button type="button" class="btn btn-primary tier-select-btn" data-tier="dynamic-transformation" data-i18n="t2_btn">
+                Pilih Tier 2
+              </button>
+            </article>
+
+            <article class="tier-card">
+              <div class="tier-top">
+                <span class="tier-badge" data-i18n="t3_b">Tier 3 · Retainer Bulanan</span>
+                <h3>Fractional AI &amp; Ops Partner</h3>
+                <p class="tier-desc" data-i18n="t3_d">Pendampingan berkala untuk menjaga kelincahan operasi saat ekspansi.</p>
+              </div>
+              <div class="tier-price">
+                <span data-i18n="t3_p">Mulai IDR 12 Jt/bln</span>
+                <small data-i18n="t3_ps">Maksimal 6 klien aktif</small>
+              </div>
+              <ul class="tier-list">
+                <li data-i18n="t3_l1">Review KPI Dwi-Mingguan</li>
+                <li data-i18n="t3_l2">Ekspansi Otomasi &amp; AI Baru</li>
+                <li data-i18n="t3_l3">Akses Prioritas Penasihat Utama</li>
+              </ul>
+              <button type="button" class="btn btn-outline tier-select-btn" data-tier="fractional-partner" data-i18n="t3_btn">
+                Pilih Tier 3
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DIAGNOSTIC COCKPIT -->
+      <section class="section section-alt" id="diagnostik">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="diag_title">Diagnostik Kesiapan Operasi.</h2>
+            <p class="section-sub" data-i18n="diag_sub">
+              Jawab 6 indikator singkat untuk melihat skor, 2 hambatan utama, dan rekomendasi paket.
+            </p>
+          </div>
+
+          <div class="diagnostic-cockpit">
+            <form class="diag-form" id="diagnostic-form" novalidate>
+              <div class="diag-toolbar">
+                <div class="segment-pill" role="radiogroup" aria-label="Tipe entitas">
+                  <label class="pill-radio">
+                    <input type="radio" name="entity_type" value="badan" checked />
+                    <span data-i18n="seg_org">Badan Usaha</span>
+                  </label>
+                  <label class="pill-radio">
+                    <input type="radio" name="entity_type" value="orang" />
+                    <span data-i18n="seg_ind">Individu</span>
+                  </label>
+                </div>
+                <div class="diag-progress-wrap">
+                  <span class="mono-label" id="diag-progress-text">0/6</span>
+                  <div class="diag-progress-track" aria-hidden="true">
+                    <div class="diag-progress-fill" id="diag-progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="diag-questions" id="diag-questions">
+                <fieldset class="q-block" data-q="q_automation">
+                  <legend data-i18n="q1">1. Otomasi Proses — Seberapa banyak tugas rutin berjalan otomatis?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_automation" value="1" /><span data-i18n="l_1">1 · Manual</span></label>
+                    <label><input type="radio" name="q_automation" value="2" /><span data-i18n="l_2">2 · Minim</span></label>
+                    <label><input type="radio" name="q_automation" value="3" /><span data-i18n="l_3">3 · Parsial</span></label>
+                    <label><input type="radio" name="q_automation" value="4" /><span data-i18n="l_4">4 · Mayoritas</span></label>
+                    <label><input type="radio" name="q_automation" value="5" /><span data-i18n="l_5">5 · Penuh</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_automation" hidden></p>
+                </fieldset>
+
+                <fieldset class="q-block" data-q="q_decision">
+                  <legend data-i18n="q2">2. Kecepatan Keputusan — Seberapa cepat persetujuan operasional selesai?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_decision" value="1" /><span data-i18n="d_1">1 · Mingguan</span></label>
+                    <label><input type="radio" name="q_decision" value="2" /><span data-i18n="d_2">2 · Harian</span></label>
+                    <label><input type="radio" name="q_decision" value="3" /><span data-i18n="d_3">3 · 1–2 Hari</span></label>
+                    <label><input type="radio" name="q_decision" value="4" /><span data-i18n="d_4">4 · Hitungan Jam</span></label>
+                    <label><input type="radio" name="q_decision" value="5" /><span data-i18n="d_5">5 · Real-time</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_decision" hidden></p>
+                </fieldset>
+
+                <fieldset class="q-block" data-q="q_agility">
+                  <legend data-i18n="q3">3. Kelincahan Tim — Seberapa cepat tim beradaptasi saat prioritas berubah?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_agility" value="1" /><span data-i18n="a_1">1 · Kaku</span></label>
+                    <label><input type="radio" name="q_agility" value="2" /><span data-i18n="a_2">2 · Lambat</span></label>
+                    <label><input type="radio" name="q_agility" value="3" /><span data-i18n="a_3">3 · Cukup</span></label>
+                    <label><input type="radio" name="q_agility" value="4" /><span data-i18n="a_4">4 · Lincah</span></label>
+                    <label><input type="radio" name="q_agility" value="5" /><span data-i18n="a_5">5 · Dinamis</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_agility" hidden></p>
+                </fieldset>
+
+                <fieldset class="q-block" data-q="q_integration">
+                  <legend data-i18n="q4">4. Integrasi Alat — Apakah CRM, keuangan, dan alat kerja tersinkron?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_integration" value="1" /><span data-i18n="i_1">1 · Terpisah</span></label>
+                    <label><input type="radio" name="q_integration" value="2" /><span data-i18n="i_2">2 · Ekspor CSV</span></label>
+                    <label><input type="radio" name="q_integration" value="3" /><span data-i18n="i_3">3 · Parsial</span></label>
+                    <label><input type="radio" name="q_integration" value="4" /><span data-i18n="i_4">4 · API Sinkron</span></label>
+                    <label><input type="radio" name="q_integration" value="5" /><span data-i18n="i_5">5 · Terpusat</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_integration" hidden></p>
+                </fieldset>
+
+                <fieldset class="q-block" data-q="q_cost">
+                  <legend data-i18n="q5">5. Efisiensi Biaya — Seberapa jelas visibilitas biaya operasional Anda?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_cost" value="1" /><span data-i18n="c_1">1 · Gelap</span></label>
+                    <label><input type="radio" name="q_cost" value="2" /><span data-i18n="c_2">2 · Kasar</span></label>
+                    <label><input type="radio" name="q_cost" value="3" /><span data-i18n="c_3">3 · Bulanan</span></label>
+                    <label><input type="radio" name="q_cost" value="4" /><span data-i18n="c_4">4 · Mingguan</span></label>
+                    <label><input type="radio" name="q_cost" value="5" /><span data-i18n="c_5">5 · Real-time</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_cost" hidden></p>
+                </fieldset>
+
+                <fieldset class="q-block" data-q="q_resilience">
+                  <legend data-i18n="q6">6. Ketahanan SOP — Jika staf kunci absen, apakah operasi tetap berjalan?</legend>
+                  <div class="likert-row">
+                    <label><input type="radio" name="q_resilience" value="1" /><span data-i18n="r_1">1 · Berhenti</span></label>
+                    <label><input type="radio" name="q_resilience" value="2" /><span data-i18n="r_2">2 · Terganggu</span></label>
+                    <label><input type="radio" name="q_resilience" value="3" /><span data-i18n="r_3">3 · Dibantu</span></label>
+                    <label><input type="radio" name="q_resilience" value="4" /><span data-i18n="r_4">4 · Ada SOP</span></label>
+                    <label><input type="radio" name="q_resilience" value="5" /><span data-i18n="r_5">5 · Mandiri</span></label>
+                  </div>
+                  <p class="field-error" id="err-q_resilience" hidden></p>
+                </fieldset>
+              </div>
+
+              <div class="diag-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="diag_submit">Hitung Skor</button>
+                <button type="button" class="btn btn-ghost" id="diag-reset" data-i18n="diag_reset">Atur Ulang</button>
+              </div>
+            </form>
+
+            <aside class="diag-result-panel" id="diag-result-panel" aria-live="polite">
+              <div class="score-header">
+                <div>
+                  <span class="mono-label">READINESS INDEX</span>
+                  <div class="score-number-row">
+                    <strong class="score-big" id="res-score">--</strong>
+                    <span class="score-max">/ 100</span>
+                  </div>
+                </div>
+                <span class="maturity-badge" id="res-maturity" data-i18n="diag_wait">Menunggu Input</span>
+              </div>
+
+              <p class="res-summary" id="res-summary" data-i18n="diag_empty">
+                Lengkapi 6 indikator untuk melihat skor kesiapan, 2 hambatan utama, dan rekomendasi paket.
+              </p>
+
+              <div class="radar-box">
+                <svg id="radar-svg" viewBox="0 0 260 220" role="img" aria-label="Grafik radar kesiapan operasi"></svg>
+              </div>
+
+              <div class="dim-bars" id="res-bars"></div>
+
+              <div class="bottleneck-box" id="res-bottlenecks" hidden>
+                <h4 data-i18n="diag_bn_title">Dua Hambatan Prioritas</h4>
+                <ul id="res-bottleneck-list"></ul>
+              </div>
+
+              <div class="rec-tier-box" id="res-rec-box" hidden>
+                <span class="mono-label" data-i18n="diag_rec_label">REKOMENDASI LAYANAN</span>
+                <strong id="res-rec-title"></strong>
+                <p id="res-rec-reason"></p>
+                <a class="btn btn-primary btn-sm" href="#konsultasi" id="sync-to-booking" data-i18n="diag_rec_btn">
+                  Lanjut ke Konsultasi
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSULTATION BOOKING -->
+      <section class="section" id="konsultasi">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="book_title">Yuk, ngobrol 20 menit.</h2>
+            <p class="section-sub" data-i18n="book_sub">
+              Ceritakan singkat kendala tim Anda. Hasil diagnostik di atas otomatis ikut terkirim.
+            </p>
+          </div>
+
+          <div class="booking-grid">
+            <form class="booking-form" id="booking-form" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="book-name" data-i18n="f_name">Nama Lengkap</label>
+                  <input id="book-name" name="name" type="text" placeholder="Ardiansyah Pratama" required />
+                  <p class="field-error" id="err-book-name" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="book-org" data-i18n="f_org">Perusahaan / Peran</label>
+                  <input id="book-org" name="organization" type="text" placeholder="PT Nusantara / Founder" required />
+                  <p class="field-error" id="err-book-org" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="book-email" data-i18n="f_email">Email Kerja</label>
+                  <input id="book-email" name="email" type="email" inputmode="email" autocapitalize="none" placeholder="nama@perusahaan.co.id" required />
+                  <p class="field-error" id="err-book-email" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="book-wa" data-i18n="f_wa">Nomor WhatsApp</label>
+                  <input id="book-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="+62 812 xxxx xxxx" required />
+                  <p class="field-error" id="err-book-wa" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="book-entity" data-i18n="f_entity">Kategori Klien</label>
+                  <select id="book-entity" name="entity_type">
+                    <option value="badan" data-i18n="opt_badan">Badan Usaha (PT / CV / UMKM)</option>
+                    <option value="orang" data-i18n="opt_orang">Individu / Founder</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="book-tier" data-i18n="f_tier">Fokus Layanan</label>
+                  <select id="book-tier" name="tier">
+                    <option value="diagnostic-sprint">Tier 1 — Rapid Efficiency Diagnostic</option>
+                    <option value="dynamic-transformation">Tier 2 — Dynamic Ops &amp; Automation Sprint</option>
+                    <option value="fractional-partner">Tier 3 — Fractional AI &amp; Ops Partner</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="book-notes" data-i18n="f_notes">Hambatan Utama Saat Ini</label>
+                <textarea id="book-notes" name="notes" rows="2" placeholder="Ringkas saja..."></textarea>
+              </div>
+
+              <details class="webhook-config">
+                <summary data-i18n="f_webhook">Integrasi Webhook n8n (Opsional)</summary>
+                <div class="field">
+                  <label for="webhook-url">URL Webhook n8n</label>
+                  <input id="webhook-url" name="webhook_url" type="url" inputmode="url" autocapitalize="none" placeholder="http://localhost:5678/webhook/dinamis-lead-intake" />
+                </div>
+              </details>
+
+              <div class="booking-actions">
+                <button type="submit" class="btn btn-primary" id="booking-submit" data-i18n="f_submit">Kirim Brief</button>
+                <button type="button" class="btn btn-outline" id="copy-brief-btn" data-i18n="f_copy">Salin Brief</button>
+                <button type="button" class="btn btn-ghost" id="download-brief-btn" data-i18n="f_dl">Unduh .txt</button>
+              </div>
+              <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="brief-preview-card">
+              <div class="brief-head">
+                <span class="mono-label">EXECUTIVE BRIEF</span>
+                <span class="mono-label" id="brief-score-tag">Skor: -</span>
+              </div>
+              <pre class="brief-code" id="brief-preview-text"></pre>
+              <div class="session-log-wrap" id="session-log-wrap" hidden>
+                <span class="mono-label" data-i18n="log_title">RIWAYAT SESI</span>
+                <ul class="session-log-list" id="session-log-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <img class="brand-logo-img" data-logo-slot src="assets/bfn-logo.png" alt="BFN Logo" width="28" height="28" />
+          <div>
+            <strong class="brand-name">BFN Consulting · BFN Corp</strong>
+            <p class="footer-note" data-i18n="footer_note">© 2026 Beyond Frame NextGen Corp · Kanal resmi dan alamat kontak belum dipublikasikan</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#langkah" data-i18n="nav_steps">Langkah</a>
+          <a href="#profil" data-i18n="nav_about">Profil</a>
+          <a href="#portofolio" data-i18n="nav_portfolio">Portofolio</a>
+          <a href="#arsitektur" data-i18n="nav_arch">Arsitektur</a>
+          <a href="#diagnostik" data-i18n="nav_diag">Diagnostik</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
