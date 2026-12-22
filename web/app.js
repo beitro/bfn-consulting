@@ -3,10 +3,10 @@
    ========================================================================== */
 
 const BFN_CONFIG = {
-  // Kosongkan untuk mengarahkan seluruh CTA ke Instagram resmi BFN (@bfnconsulting.id).
+  // Kosongkan untuk mengarahkan seluruh CTA ke Instagram resmi BFN (@bfn.consulting).
   // Isi format 628xxxxxxxxxx jika ingin mengaktifkan redirect WhatsApp langsung.
   whatsappNumber: '',
-  instagramUrl: 'https://instagram.com/bfnconsulting.id',
+  instagramUrl: 'https://instagram.com/bfn.consulting',
   // Endpoint HTTPS relatif (Vercel Serverless / backend proxy) — tidak menembak localhost
   leadsApiUrl: '/api/leads',
 };
@@ -19,13 +19,13 @@ const I18N = {
     nav_portfolio: 'Karya Lain',
     nav_audit: 'Audit Gratis',
     nav_cta: 'DM Instagram',
-    drawer_cta_wa: 'DM Instagram @bfnconsulting.id',
+    drawer_cta_wa: 'DM Instagram @bfn.consulting',
     hero_pill: 'Untuk Owner F&amp;B &amp; UMKM yang Capek Jadi Admin',
     hero_title: 'Stop jadi admin di bisnis sendiri.',
     hero_lead:
       'Bon kertas sering nyelip, orderan WA ketimpa, uang laci nggak pernah klop? BFN bantu rapikan kasir, dapur, dan rekap harian bisnismu biar jalan otomatis—tanpa jargon ribet.',
     hero_cta_wa: 'Daftar Pilot via Instagram',
-    hero_cta_ig: 'Lihat Tips di @bfnconsulting.id',
+    hero_cta_ig: 'Lihat Tips di @bfn.consulting',
     proof_1: 'Pilot 30 hari siap pakai',
     proof_2: 'WiFi mati, kasir tetap jalan',
     proof_3: 'Pantau omzet langsung dari HP',
@@ -98,19 +98,19 @@ const I18N = {
     price_kicker: 'MULAI TANPA RISIKO BESAR',
     price_title: 'Coba dulu 30 hari di outletmu, baru lanjut langganan.',
     price_sub: 'Harga transparan ramah UMKM. Nggak ada biaya tersembunyi.',
-    pkg1_badge: 'PALING DIMINATI',
+    pkg1_badge: 'HARGA PROMO PILOT · BULAN 1',
     pkg1_title: 'Pilot 30 Hari Gastro Cashier',
     pkg1_desc: 'Cocok buat resto, kafe, atau booth yang mau langsung rapikan kasir &amp; dapur bulan ini.',
-    pkg1_unit: '/ 30 hari pertama (termasuk setup)',
+    pkg1_unit: '/ 30 hari pertama (Harga Promo + Setup Lengkap)',
     pkg1_li1: 'Setup menu, kategori, dan PIN kasir sampai siap jualan',
     pkg1_li2: 'Aktifkan Kasir Offline-First + Layar Dapur (KDS)',
     pkg1_li3: 'Integrasi laporan owner via Telegram <code>@Gastro_ceobot</code>',
     pkg1_li4: 'Pendampingan operasional selama 30 hari pilot',
     pkg1_cta: 'Ambil Pilot Rp399rb via IG',
-    pkg2_badge: 'PRO · LIVE v1.1.1',
+    pkg2_badge: 'PRO · HARGA PROMO EARLY ADOPTER',
     pkg2_title: 'Langganan Pro Gastro Cashier',
     pkg2_desc: 'Setelah 30 hari pilot cocok dan tim lancar pakai, cukup bayar biaya langganan bulanan ringan.',
-    pkg2_unit: '/ bulan / outlet',
+    pkg2_unit: '/ bulan / outlet (Harga Promo Rutin mulai Bulan ke-2)',
     pkg2_li1: 'Akses penuh POS, KDS Dapur, dan Stok Resep (BOM)',
     pkg2_li2: 'Backup data harian otomatis &amp; monitoring sistem',
     pkg2_li3: 'Update fitur berkala tanpa biaya tambahan',
@@ -136,6 +136,8 @@ const I18N = {
     tbl_live: 'Aktif di Prod',
     tbl_preview: 'Preview / Rollout',
     tbl_ready: 'Siap Daftar',
+    tbl_promo_tag: 'Harga Promo',
+    tbl_promo_pilot_tag: 'Promo Bulan 1',
     faq1_q: 'Kalau WiFi outlet lagi mati, apakah kasir FoBe masih bisa dipakai?',
     faq1_a: 'Bisa. FoBe (Gastro Cashier) memakai arsitektur offline-first sehingga transaksi tetap tersimpan aman di perangkat dan otomatis sinkron begitu internet kembali.',
     faq2_q: 'Apa bedanya FoBe (Gastro Cashier) dan Portal POS?',
@@ -146,7 +148,9 @@ const I18N = {
     port_title: 'DuaSaku — Aplikasi Keuangan Pasangan (Android)',
     port_desc:
       'Selain sistem UMKM, tim BFN juga merancang <strong>DuaSaku</strong>: aplikasi pencatat keuangan bersama untuk pasangan (anggaran, tagihan rutin, dan scan struk). Saat ini berstatus <em>prerelease showcase</em> sebagai bukti standar kualitas desain &amp; rekayasa produk mobile kami.',
-    port_cta_ig: 'Ikuti Update di @bfnconsulting.id',
+    port_cta_apk: 'Download Demo APK (Android · ~73MB)',
+    port_apk_note: 'Catatan: Build prerelease Android (<code>apk-12</code>). Aktifkan izin instalasi APK di perangkat Android saat mencoba.',
+    port_cta_ig: 'Ikuti Update di @bfn.consulting',
     port_cta_fobe: 'Lihat Demo FoBe (RestoPro) →',
     port_cta_pos: 'Lihat Demo Portal POS →',
     port_lab_sub: 'Dibangun untuk praktis, bukan cuma keren di slide.',
@@ -156,10 +160,10 @@ const I18N = {
     audit_kicker: 'AUDIT CEPAT 1 MENIT',
     audit_title: 'Bingung mulai dari mana? Ceritakan kondisi usahamu.',
     audit_sub:
-      'Isi form singkat ini—data usahamu langsung tercatat untuk tim BFN, lalu kamu bisa lanjut DM ke Instagram @bfnconsulting.id.',
+      'Isi form singkat ini—data usahamu langsung tercatat untuk tim BFN, lalu kamu bisa lanjut DM ke Instagram @bfn.consulting.',
     chan_wa_t: 'DM Instagram Resmi BFN',
-    chan_wa_d: 'Respon cepat di jam kerja · @bfnconsulting.id',
-    chan_ig_t: 'Instagram @bfnconsulting.id',
+    chan_wa_d: 'Respon cepat di jam kerja · @bfn.consulting',
+    chan_ig_t: 'Instagram @bfn.consulting',
     chan_ig_d: 'Tips harian AI &amp; otomasi praktis untuk UMKM',
     form_name_l: 'Nama Kamu / Nama Usaha',
     form_wa_l: 'Nomor WhatsApp Aktif',
@@ -182,13 +186,13 @@ const I18N = {
     nav_portfolio: 'Other Work',
     nav_audit: 'Free Audit',
     nav_cta: 'DM Instagram',
-    drawer_cta_wa: 'DM @bfnconsulting.id',
+    drawer_cta_wa: 'DM @bfn.consulting',
     hero_pill: 'Built for F&amp;B &amp; SME Owners Tired of Manual Admin',
     hero_title: 'Stop being the admin in your own business.',
     hero_lead:
       'Lost paper receipts, buried WhatsApp orders, and cash drawers that never match? BFN organizes your POS, kitchen, and daily recaps automatically—zero tech jargon.',
     hero_cta_wa: 'Join Pilot via Instagram',
-    hero_cta_ig: 'Tips on @bfnconsulting.id',
+    hero_cta_ig: 'Tips on @bfn.consulting',
     proof_1: '30-day ready-to-run pilot',
     proof_2: 'Works even when WiFi drops',
     proof_3: 'Track daily sales on your phone',
@@ -261,19 +265,19 @@ const I18N = {
     price_kicker: 'START WITH LOW RISK',
     price_title: 'Try 30 days in your outlet before committing monthly.',
     price_sub: 'Transparent SME-friendly pricing. No hidden fees.',
-    pkg1_badge: 'MOST POPULAR',
+    pkg1_badge: 'PILOT PROMO · MONTH 1',
     pkg1_title: '30-Day Gastro Cashier Pilot',
     pkg1_desc: 'Ideal for restaurants, cafes, or booths ready to organize cashier and kitchen ops this month.',
-    pkg1_unit: '/ first 30 days (setup included)',
+    pkg1_unit: '/ first 30 days (Promo Price + Full Setup)',
     pkg1_li1: 'Full menu, category, and cashier PIN setup ready to sell',
     pkg1_li2: 'Offline-First POS + Kitchen Display (KDS) activation',
     pkg1_li3: 'Owner Telegram reporting via <code>@Gastro_ceobot</code>',
     pkg1_li4: 'Hands-on operational support throughout the 30-day pilot',
     pkg1_cta: 'Start Rp399k Pilot via IG',
-    pkg2_badge: 'PRO · LIVE v1.1.1',
+    pkg2_badge: 'PRO · EARLY ADOPTER PROMO',
     pkg2_title: 'Gastro Cashier Pro Plan',
     pkg2_desc: 'Once the 30-day pilot fits your team, continue on a simple, predictable monthly subscription.',
-    pkg2_unit: '/ month / outlet',
+    pkg2_unit: '/ month / outlet (Promo Monthly Rate from Month 2)',
     pkg2_li1: 'Full access to POS, Kitchen KDS, and Recipe Stock (BOM)',
     pkg2_li2: 'Automated daily backups &amp; system monitoring',
     pkg2_li3: 'Regular feature updates at no extra cost',
@@ -299,6 +303,8 @@ const I18N = {
     tbl_live: 'Live in Prod',
     tbl_preview: 'Preview / Rollout',
     tbl_ready: 'Open Now',
+    tbl_promo_tag: 'Promo Price',
+    tbl_promo_pilot_tag: 'Month 1 Promo',
     faq1_q: 'If outlet WiFi goes down, does FoBe POS still work?',
     faq1_a: 'Yes. FoBe (Gastro Cashier) uses an offline-first architecture so transactions save safely on the device and sync automatically when internet returns.',
     faq2_q: 'What is the difference between FoBe (Gastro Cashier) and Portal POS?',
@@ -309,7 +315,9 @@ const I18N = {
     port_title: 'DuaSaku — Couples Finance App (Android)',
     port_desc:
       'Beyond SME systems, BFN built <strong>DuaSaku</strong>: a shared budgeting, recurring bills, and receipt-scanning app for couples. Currently a <em>prerelease showcase</em> demonstrating our mobile product engineering standards.',
-    port_cta_ig: 'Follow Updates on @bfnconsulting.id',
+    port_cta_apk: 'Download Demo APK (Android · ~73MB)',
+    port_apk_note: 'Note: Android prerelease build (<code>apk-12</code>). Allow APK installation from unknown sources on your Android device to try it.',
+    port_cta_ig: 'Follow Updates on @bfn.consulting',
     port_cta_fobe: 'View FoBe Demo (RestoPro) →',
     port_cta_pos: 'View Portal POS Demo →',
     port_lab_sub: 'Built to work in the field, not just look good on slides.',
@@ -319,10 +327,10 @@ const I18N = {
     audit_kicker: '1-MINUTE QUICK AUDIT',
     audit_title: 'Not sure where to start? Tell us about your business.',
     audit_sub:
-      'Fill out this short form—your details are logged for the BFN team, then continue via Instagram DM @bfnconsulting.id.',
+      'Fill out this short form—your details are logged for the BFN team, then continue via Instagram DM @bfn.consulting.',
     chan_wa_t: 'Official BFN Instagram DM',
-    chan_wa_d: 'Fast response during business hours · @bfnconsulting.id',
-    chan_ig_t: 'Instagram @bfnconsulting.id',
+    chan_wa_d: 'Fast response during business hours · @bfn.consulting',
+    chan_ig_t: 'Instagram @bfn.consulting',
     chan_ig_d: 'Daily AI &amp; practical automation tips for SMEs',
     form_name_l: 'Your Name / Business Name',
     form_wa_l: 'Active WhatsApp Number',
@@ -493,7 +501,7 @@ function setFormStatus(statusEl, message, type = '', contactFallbackUrl = '') {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'wa-fallback-link';
-    link.textContent = BFN_CONFIG.whatsappNumber ? 'Buka WhatsApp Manual →' : 'Buka Instagram @bfnconsulting.id →';
+    link.textContent = BFN_CONFIG.whatsappNumber ? 'Buka WhatsApp Manual →' : 'Buka Instagram @bfn.consulting →';
     statusEl.appendChild(br);
     statusEl.appendChild(link);
   }
@@ -550,7 +558,7 @@ function initAuditForm() {
       `• Jenis: ${bizType}\n` +
       `• Kendala: ${pain}`;
     const contactUrl = buildContactUrl(summary);
-    const channelLabel = BFN_CONFIG.whatsappNumber ? 'WhatsApp' : 'Instagram @bfnconsulting.id';
+    const channelLabel = BFN_CONFIG.whatsappNumber ? 'WhatsApp' : 'Instagram @bfn.consulting';
 
     setFormStatus(statusEl, `Menyimpan data & menyiapkan ${channelLabel}...`);
 
