@@ -3,12 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#fafaf7" />
+    <meta name="theme-color" content="#ffffff" />
     <title>BFN Consulting — Partner Digital &amp; Kasir Pintar untuk UMKM</title>
     <meta
       name="description"
-      content="Stop jadi admin di bisnis sendiri. BFN bantu UMKM &amp; kuliner beresin kasir, dapur, stok, dan rekap harian lewat Gastro Cashier dan otomasi praktis."
+      content="Stop jadi admin di bisnis sendiri. BFN bantu UMKM &amp; kuliner beresin kasir, dapur, stok, dan rekap harian lewat FoBe (Gastro Cashier), Portal POS, dan otomasi praktis."
     />
+    <link rel="canonical" href="https://bfnconsulting.id/" />
+    <link rel="icon" type="image/png" href="assets/bfn-icon.png" />
+    <link rel="apple-touch-icon" href="assets/bfn-icon.png" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bfnconsulting.id/" />
+    <meta property="og:title" content="BFN Consulting — Partner Digital &amp; Kasir Pintar untuk UMKM" />
+    <meta
+      property="og:description"
+      content="Rapikan kasir, dapur, stok, dan rekap harian UMKM secara otomatis dengan FoBe (Gastro Cashier) &amp; Portal POS."
+    />
+    <meta property="og:image" content="https://bfnconsulting.id/assets/bfn-icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="BFN Consulting — Partner Digital &amp; Kasir Pintar untuk UMKM" />
+    <meta
+      name="twitter:description"
+      content="Rapikan kasir, dapur, stok, dan rekap harian UMKM secara otomatis dengan FoBe (Gastro Cashier) &amp; Portal POS."
+    />
+    <meta name="twitter:image" content="https://bfnconsulting.id/assets/bfn-icon.png" />
 
     <!-- Typography: Montserrat (Display) + Inter (Body) + JetBrains Mono (Numbers) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +46,7 @@
     <header class="topbar" id="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href="#beranda" aria-label="BFN Consulting">
-          <img class="brand-logo-wide" src="assets/bfn-logo-wide.png" alt="BFN Consulting" height="32" />
+          <img class="brand-logo-wide" src="assets/bfn-logo-wide.webp" alt="BFN Consulting" height="32" />
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-sub">UMKM Partner</span>
         </a>
@@ -65,12 +85,12 @@
           </a>
 
           <a
-            class="btn btn-primary btn-sm"
+            class="btn btn-primary btn-sm hide-mobile-cta"
             data-wa-link
             data-wa-msg="Halo BFN! Saya tertarik daftar Pilot 30 Hari Gastro Cashier (Rp399rb)."
             href="#audit"
           >
-            <span data-i18n="nav_cta">Chat WhatsApp</span>
+            <span data-i18n="nav_cta">DM Instagram</span>
           </a>
 
           <button
@@ -102,8 +122,9 @@
             data-wa-link
             data-wa-msg="Halo BFN! Saya mau tanya soal Pilot Gastro Cashier."
             href="#audit"
+            data-i18n="drawer_cta_wa"
           >
-            Chat WhatsApp Sekarang
+            DM Instagram @bfnconsulting.id
           </a>
           <a
             class="btn btn-outline btn-full"
@@ -120,7 +141,7 @@
     <main id="main-content">
       <!-- HERO SECTION -->
       <section class="hero" id="beranda">
-        <img class="radial-edge-motif radial-hero" src="assets/bfn-icon.png" alt="" aria-hidden="true" />
+        <img class="radial-edge-motif radial-hero" src="assets/bfn-icon.webp" alt="" aria-hidden="true" />
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <div class="eyebrow-pill">
@@ -147,7 +168,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                 </svg>
-                <span data-i18n="hero_cta_wa">Daftar Pilot via WhatsApp</span>
+                <span data-i18n="hero_cta_wa">Daftar Pilot via Instagram</span>
               </a>
 
               <a
@@ -232,10 +253,10 @@
 
                 <div class="pos-bot-note">
                   <span class="bot-avatar" aria-hidden="true">
-                    <img src="assets/bfn-icon.png" alt="" width="22" height="22" />
+                    <img src="assets/bfn-icon.webp" alt="" width="22" height="22" />
                   </span>
                   <p>
-                    <strong>@Gastro_ceobot:</strong> Rekap jam 15:00 aman. Laci &amp; QRIS klop 100%, selisih Rp 0.
+                    <strong>@Gastro_ceobot:</strong> <span data-i18n="hero_bot_note">Rekap jam 15:00 aman. Laci &amp; QRIS klop 100%, selisih Rp 0.</span>
                   </p>
                 </div>
               </div>
@@ -313,86 +334,174 @@
             </p>
           </div>
 
+          <div class="products-grid">
+            <article class="card product-card">
+              <div class="product-card-head">
+                <span class="chip chip-mint" data-i18n="prod_fobe_badge">F&amp;B · Live v1.1.1</span>
+                <span class="mono-num" style="font-size:12px;color:var(--ink-subtle);">FoBe</span>
+              </div>
+              <h3 data-i18n="prod_fobe_title">FoBe — Gastro Cashier</h3>
+              <p data-i18n="prod_fobe_desc">
+                Khusus kafe, resto, warung, dan booth minuman. Kasir offline-first, layar dapur (KDS) real-time, stok resep (BOM/FEFO), dan laporan otomatis ke Telegram <code>@Gastro_ceobot</code>.
+              </p>
+              <div class="demo-guide-box" data-i18n="prod_fobe_guide">
+                <strong>Panduan Coba Cepat:</strong> Buka demo tenant <code>restopro</code>, pilih menu &amp; meja, lalu cek alur pesanan sampai layar dapur tanpa perlu install aplikasi.
+              </div>
+              <div class="product-actions">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://gastro-cashier.vercel.app/?tenant=restopro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="prod_fobe_demo"
+                >
+                  Coba Demo FoBe (RestoPro) →
+                </a>
+                <a class="btn btn-outline btn-sm" href="#paket" data-i18n="prod_see_pkg">
+                  Lihat Paket
+                </a>
+              </div>
+            </article>
+
+            <article class="card product-card">
+              <div class="product-card-head">
+                <span class="chip chip-neutral" data-i18n="prod_pos_badge">Ritel &amp; Jasa · Live v1.0.1</span>
+                <span class="mono-num" style="font-size:12px;color:var(--ink-subtle);">Portal POS</span>
+              </div>
+              <h3 data-i18n="prod_pos_title">Portal POS</h3>
+              <p data-i18n="prod_pos_desc">
+                Khusus toko ritel, jasa, dan usaha multi-produk non-dapur. Katalog SKU cepat, manajemen stok barang, cetak struk rapi, dan rekap shift kasir harian.
+              </p>
+              <div class="demo-guide-box" data-i18n="prod_pos_guide">
+                <strong>Panduan Coba Cepat:</strong> Buka demo Portal POS, coba tambah item ke keranjang kasir, cek ringkasan pembayaran, dan lihat laporan shift.
+              </div>
+              <div class="product-actions">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://portalpos.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="prod_pos_demo"
+                >
+                  Coba Demo Portal POS →
+                </a>
+                <a class="btn btn-outline btn-sm" href="#audit" data-i18n="prod_consult">
+                  Konsultasi Setup
+                </a>
+              </div>
+            </article>
+          </div>
+
           <div class="tabs-bar" role="tablist" aria-label="Pilih solusi BFN">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="pos">
-              1. Kasir &amp; Dapur (Gastro Cashier)
+            <button
+              type="button"
+              class="tab-btn is-active"
+              id="tab-pos"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-pos"
+              tabindex="0"
+              data-tab="pos"
+              data-i18n="tab_pos"
+            >
+              1. Kasir &amp; Dapur (FoBe)
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stock">
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-stock"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-stock"
+              tabindex="-1"
+              data-tab="stock"
+              data-i18n="tab_stock"
+            >
               2. Stok &amp; Laporan Owner
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="auto">
+            <button
+              type="button"
+              class="tab-btn"
+              id="tab-auto"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-auto"
+              tabindex="-1"
+              data-tab="auto"
+              data-i18n="tab_auto"
+            >
               3. Paket Otomasi UMKM
             </button>
           </div>
 
           <div class="tab-panel-wrap">
-            <div class="tab-panel is-active" data-panel="pos">
+            <div class="tab-panel is-active" id="panel-pos" role="tabpanel" aria-labelledby="tab-pos" tabindex="0" data-panel="pos">
               <div class="panel-grid">
                 <div>
-                  <span class="chip chip-mint">Ujung Tombak F&amp;B</span>
-                  <h3>Kasir cepat, dapur nggak teriak-teriak lagi.</h3>
-                  <p>
+                  <span class="chip chip-mint" data-i18n="p1_chip">Ujung Tombak F&amp;B</span>
+                  <h3 data-i18n="p1_title">Kasir cepat, dapur nggak teriak-teriak lagi.</h3>
+                  <p data-i18n="p1_desc">
                     Dirancang buat kafe, warung, resto, dan booth minuman. Kasir cukup login pakai PIN 4-digit, pesanan langsung muncul di layar dapur (KDS) secara real-time.
                   </p>
                   <ul class="check-list">
-                    <li><strong>Offline-First:</strong> Internet putus? Transaksi tetap masuk antrean lokal dan sinkron otomatis saat online.</li>
-                    <li><strong>KDS Dapur Real-Time:</strong> Kurangi salah masak dan bon kertas basah di area dapur.</li>
-                    <li><strong>Bisa di Tablet / HP:</strong> Nggak perlu beli mesin kasir mahal jutaan rupiah.</li>
+                    <li data-i18n="p1_li1"><strong>Offline-First:</strong> Internet putus? Transaksi tetap masuk antrean lokal dan sinkron otomatis saat online.</li>
+                    <li data-i18n="p1_li2"><strong>KDS Dapur Real-Time:</strong> Kurangi salah masak dan bon kertas basah di area dapur.</li>
+                    <li data-i18n="p1_li3"><strong>Bisa di Tablet / HP:</strong> Nggak perlu beli mesin kasir mahal jutaan rupiah.</li>
                   </ul>
                 </div>
                 <div class="panel-highlight">
                   <div class="stat-card">
-                    <span class="stat-label">Target Kecepatan Kasir</span>
-                    <strong class="mono-num stat-big">&lt; 10 Detik</strong>
-                    <p>Dari pilih menu sampai cetak struk atau QRIS—aman pas jam makan siang lagi penuh.</p>
+                    <span class="stat-label" data-i18n="p1_stat_l">Target Kecepatan Kasir</span>
+                    <strong class="mono-num stat-big" data-i18n="p1_stat_v">&lt; 10 Detik</strong>
+                    <p data-i18n="p1_stat_d">Dari pilih menu sampai cetak struk atau QRIS—aman pas jam makan siang lagi penuh.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="tab-panel" data-panel="stock" hidden>
+            <div class="tab-panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0" data-panel="stock" hidden>
               <div class="panel-grid">
                 <div>
-                  <span class="chip chip-mint">Anti-Bocor</span>
-                  <h3>Pantau omzet &amp; stok bahan langsung dari Telegram.</h3>
-                  <p>
+                  <span class="chip chip-mint" data-i18n="p2_chip">Anti-Bocor</span>
+                  <h3 data-i18n="p2_title">Pantau omzet &amp; stok bahan langsung dari Telegram.</h3>
+                  <p data-i18n="p2_desc">
                     Nggak perlu nunggu admin kirim file Excel tengah malam. Setiap penjualan otomatis memotong stok resep (BOM) dan rekapnya dikirim ke HP owner.
                   </p>
                   <ul class="check-list">
-                    <li><strong>Notifikasi @Gastro_ceobot:</strong> Cek omzet harian, menu terlaris, dan alert stok menipis via Telegram.</li>
-                    <li><strong>Akuntansi Stok Rapi:</strong> Lacak pemakaian bahan baku (FEFO) biar bahan nggak gampang terbuang.</li>
-                    <li><strong>Audit Shift Jelas:</strong> Setiap uang masuk tunai maupun QRIS tercatat per shift kasir.</li>
+                    <li data-i18n="p2_li1"><strong>Notifikasi @Gastro_ceobot:</strong> Cek omzet harian, menu terlaris, dan alert stok menipis via Telegram.</li>
+                    <li data-i18n="p2_li2"><strong>Akuntansi Stok Rapi:</strong> Lacak pemakaian bahan baku (FEFO) biar bahan nggak gampang terbuang.</li>
+                    <li data-i18n="p2_li3"><strong>Audit Shift Jelas:</strong> Setiap uang masuk tunai maupun QRIS tercatat per shift kasir.</li>
                   </ul>
                 </div>
                 <div class="panel-highlight">
                   <div class="stat-card">
-                    <span class="stat-label">Transparansi Owner</span>
-                    <strong class="mono-num stat-big">Real-Time</strong>
-                    <p>Bisa tinggal outlet dengan tenang karena laporan masuk otomatis ke HP kamu.</p>
+                    <span class="stat-label" data-i18n="p2_stat_l">Transparansi Owner</span>
+                    <strong class="mono-num stat-big" data-i18n="p2_stat_v">Real-Time</strong>
+                    <p data-i18n="p2_stat_d">Bisa tinggal outlet dengan tenang karena laporan masuk otomatis ke HP kamu.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="tab-panel" data-panel="auto" hidden>
+            <div class="tab-panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" tabindex="0" data-panel="auto" hidden>
               <div class="panel-grid">
                 <div>
-                  <span class="chip chip-amber">Fixed-Scope Kit</span>
-                  <h3>Rapikan chat WA, form order, dan rekap spreadsheet otomatis.</h3>
-                  <p>
+                  <span class="chip chip-amber" data-i18n="p3_chip">Fixed-Scope Kit</span>
+                  <h3 data-i18n="p3_title">Rapikan chat WA, form order, dan rekap spreadsheet otomatis.</h3>
+                  <p data-i18n="p3_desc">
                     Untuk UMKM non-F&amp;B atau bisnis yang butuh alur admin otomatis, kami pasang sistem siap pakai (WhatsApp/Form → Google Sheets → Notifikasi Tim) dengan harga &amp; ruang lingkup terkunci.
                   </p>
                   <ul class="check-list">
-                    <li><strong>Tanpa Biaya Bulanan Mahal:</strong> Berjalan di Google Workspace &amp; workflow otomasi ringan.</li>
-                    <li><strong>Scope Jelas &amp; Cepat:</strong> Pengerjaan terstruktur 1–2 minggu, bukan proyek molor tanpa ujung.</li>
-                    <li><strong>Dokumentasi Sederhana:</strong> Tim kamu diajari cara pakainya sampai mandiri.</li>
+                    <li data-i18n="p3_li1"><strong>Tanpa Biaya Bulanan Mahal:</strong> Berjalan di Google Workspace &amp; workflow otomasi ringan.</li>
+                    <li data-i18n="p3_li2"><strong>Scope Jelas &amp; Cepat:</strong> Pengerjaan terstruktur 1–2 minggu, bukan proyek molor tanpa ujung.</li>
+                    <li data-i18n="p3_li3"><strong>Dokumentasi Sederhana:</strong> Tim kamu diajari cara pakainya sampai mandiri.</li>
                   </ul>
                 </div>
                 <div class="panel-highlight">
                   <div class="stat-card">
-                    <span class="stat-label">Paket Custom Terkunci</span>
+                    <span class="stat-label" data-i18n="p3_stat_l">Paket Custom Terkunci</span>
                     <strong class="mono-num stat-big">Rp 5jt–10jt</strong>
-                    <p>Sudah termasuk setup workflow, uji coba bareng tim, dan maksimal 2x revisi.</p>
+                    <p data-i18n="p3_stat_d">Sudah termasuk setup workflow, uji coba bareng tim, dan maksimal 2x revisi.</p>
                   </div>
                 </div>
               </div>
@@ -417,89 +526,147 @@
           <div class="pricing-grid">
             <article class="card price-card price-featured">
               <div class="price-top">
-                <span class="chip chip-mint">PALING DIMINATI</span>
-                <h3>Pilot 30 Hari Gastro Cashier</h3>
-                <p>Cocok buat resto, kafe, atau booth yang mau langsung rapikan kasir &amp; dapur bulan ini.</p>
+                <span class="chip chip-mint" data-i18n="pkg1_badge">PALING DIMINATI</span>
+                <h3 data-i18n="pkg1_title">Pilot 30 Hari Gastro Cashier</h3>
+                <p data-i18n="pkg1_desc">Cocok buat resto, kafe, atau booth yang mau langsung rapikan kasir &amp; dapur bulan ini.</p>
               </div>
               <div class="price-val">
                 <strong class="mono-num">Rp 399.000</strong>
-                <span>/ 30 hari pertama (termasuk setup)</span>
+                <span data-i18n="pkg1_unit">/ 30 hari pertama (termasuk setup)</span>
               </div>
               <ul class="check-list">
-                <li>Setup menu, kategori, dan PIN kasir sampai siap jualan</li>
-                <li>Aktifkan Kasir Offline-First + Layar Dapur (KDS)</li>
-                <li>Integrasi laporan owner via Telegram <code>@Gastro_ceobot</code></li>
-                <li>Pendampingan operasional selama 30 hari pilot</li>
+                <li data-i18n="pkg1_li1">Setup menu, kategori, dan PIN kasir sampai siap jualan</li>
+                <li data-i18n="pkg1_li2">Aktifkan Kasir Offline-First + Layar Dapur (KDS)</li>
+                <li data-i18n="pkg1_li3">Integrasi laporan owner via Telegram <code>@Gastro_ceobot</code></li>
+                <li data-i18n="pkg1_li4">Pendampingan operasional selama 30 hari pilot</li>
               </ul>
               <a
                 class="btn btn-primary btn-full"
                 data-wa-link
                 data-wa-msg="Halo BFN! Saya mau daftar Pilot 30 Hari Gastro Cashier (Rp399rb)."
                 href="#audit"
+                data-i18n="pkg1_cta"
               >
-                Ambil Pilot Rp399rb via WhatsApp
+                Ambil Pilot Rp399rb via IG
               </a>
             </article>
 
             <article class="card price-card">
               <div class="price-top">
-                <span class="chip chip-neutral">LANJUTAN BULANAN</span>
-                <h3>Langganan SaaS Gastro Cashier</h3>
-                <p>Setelah 30 hari pilot cocok dan tim lancar pakai, cukup bayar biaya langganan bulanan ringan.</p>
+                <span class="chip chip-neutral" data-i18n="pkg2_badge">PRO · LIVE v1.1.1</span>
+                <h3 data-i18n="pkg2_title">Langganan Pro Gastro Cashier</h3>
+                <p data-i18n="pkg2_desc">Setelah 30 hari pilot cocok dan tim lancar pakai, cukup bayar biaya langganan bulanan ringan.</p>
               </div>
               <div class="price-val">
                 <strong class="mono-num">Rp 299.000</strong>
-                <span>/ bulan / outlet</span>
+                <span data-i18n="pkg2_unit">/ bulan / outlet</span>
               </div>
               <ul class="check-list">
-                <li>Akses penuh POS, KDS Dapur, dan Stok Resep (BOM)</li>
-                <li>Backup data harian otomatis &amp; monitoring sistem</li>
-                <li>Update fitur berkala tanpa biaya tambahan</li>
-                <li>Bisa berhenti kapan saja, data tetap milikmu</li>
+                <li data-i18n="pkg2_li1">Akses penuh POS, KDS Dapur, dan Stok Resep (BOM)</li>
+                <li data-i18n="pkg2_li2">Backup data harian otomatis &amp; monitoring sistem</li>
+                <li data-i18n="pkg2_li3">Update fitur berkala tanpa biaya tambahan</li>
+                <li data-i18n="pkg2_li4">Bisa berhenti kapan saja, data tetap milikmu</li>
               </ul>
-              <a class="btn btn-outline btn-full" href="#audit">
+              <a class="btn btn-outline btn-full" href="#audit" data-i18n="pkg2_cta">
                 Cek Kesiapan Outlet Dulu
               </a>
             </article>
 
             <article class="card price-card">
               <div class="price-top">
-                <span class="chip chip-amber">CUSTOM TERKUNCI</span>
-                <h3>Kit Otomasi / MVP UMKM</h3>
-                <p>Butuh integrasi WA, rekap Google Sheets otomatis, atau aplikasi internal dengan scope jelas?</p>
+                <span class="chip chip-amber" data-i18n="pkg3_badge">CUSTOM TERKUNCI</span>
+                <h3 data-i18n="pkg3_title">Kit Otomasi / Portal POS</h3>
+                <p data-i18n="pkg3_desc">Butuh Portal POS ritel, integrasi WA, atau rekap Google Sheets otomatis dengan scope jelas?</p>
               </div>
               <div class="price-val">
                 <strong class="mono-num">Rp 5jt – 10jt</strong>
-                <span>/ proyek (sekali bayar, maks 2x revisi)</span>
+                <span data-i18n="pkg3_unit">/ proyek (sekali bayar, maks 2x revisi)</span>
               </div>
               <ul class="check-list">
-                <li>Audit alur kerja &amp; pemetaan titik bocor admin</li>
-                <li>Implementasi otomasi n8n / Google Workspace / Web App</li>
-                <li>Panduan pemakaian sederhana untuk tim operasional</li>
-                <li>Tanpa kontrak vendor lock-in yang mengikat</li>
+                <li data-i18n="pkg3_li1">Audit alur kerja &amp; pemetaan titik bocor admin</li>
+                <li data-i18n="pkg3_li2">Implementasi Portal POS / n8n / Google Workspace</li>
+                <li data-i18n="pkg3_li3">Panduan pemakaian sederhana untuk tim operasional</li>
+                <li data-i18n="pkg3_li4">Tanpa kontrak vendor lock-in yang mengikat</li>
               </ul>
               <a
                 class="btn btn-outline btn-full"
                 data-wa-link
-                data-wa-msg="Halo BFN! Saya mau tanya soal Kit Otomasi UMKM (Rp5jt-10jt)."
+                data-wa-msg="Halo BFN! Saya mau tanya soal Kit Otomasi / Portal POS (Rp5jt-10jt)."
                 href="#audit"
+                data-i18n="pkg3_cta"
               >
-                Diskusi Kebutuhan di WhatsApp
+                Diskusi Kebutuhan di Instagram
               </a>
             </article>
+          </div>
+
+          <!-- Perbandingan Tier Produk Live v1.1.1 -->
+          <div class="tier-table-wrap">
+            <table class="tier-table" aria-label="Perbandingan Paket FoBe Gastro Cashier v1.1.1">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_col_tier">Paket FoBe (v1.1.1)</th>
+                  <th data-i18n="tbl_col_fitur">Fokus Fitur</th>
+                  <th data-i18n="tbl_col_status">Status Live</th>
+                  <th data-i18n="tbl_col_harga">Biaya</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Free</strong></td>
+                  <td data-i18n="tbl_free_fitur">Kasir dasar 1 outlet untuk uji coba mandiri</td>
+                  <td><span class="chip chip-mint" data-i18n="tbl_live">Aktif di Prod</span></td>
+                  <td class="mono-num">Rp 0</td>
+                </tr>
+                <tr>
+                  <td><strong>Middle</strong></td>
+                  <td data-i18n="tbl_mid_fitur">Multi-kasir &amp; manajemen stok bahan harian</td>
+                  <td><span class="chip chip-amber" data-i18n="tbl_preview">Preview / Rollout</span></td>
+                  <td class="mono-num">Rp 149rb/bln</td>
+                </tr>
+                <tr>
+                  <td><strong>Pro</strong></td>
+                  <td data-i18n="tbl_pro_fitur">Full POS + KDS Dapur + BOM/FEFO + @Gastro_ceobot</td>
+                  <td><span class="chip chip-mint" data-i18n="tbl_live">Aktif di Prod</span></td>
+                  <td class="mono-num">Rp 299rb/bln</td>
+                </tr>
+                <tr>
+                  <td><strong>Pilot 30 Hari</strong></td>
+                  <td data-i18n="tbl_pilot_fitur">Paket Pro + setup menu/PIN &amp; pendampingan 30 hari</td>
+                  <td><span class="chip chip-mint" data-i18n="tbl_ready">Siap Daftar</span></td>
+                  <td class="mono-num">Rp 399rb</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FAQ Ringkas -->
+          <div class="faq-list" aria-label="Pertanyaan Umum">
+            <details class="faq-item">
+              <summary data-i18n="faq1_q">Kalau WiFi outlet lagi mati, apakah kasir FoBe masih bisa dipakai?</summary>
+              <p data-i18n="faq1_a">Bisa. FoBe (Gastro Cashier) memakai arsitektur offline-first sehingga transaksi tetap tersimpan aman di perangkat dan otomatis sinkron begitu internet kembali.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2_q">Apa bedanya FoBe (Gastro Cashier) dan Portal POS?</summary>
+              <p data-i18n="faq2_a">FoBe dirancang khusus untuk bisnis F&amp;B yang butuh layar dapur (KDS) dan stok resep (BOM), sedangkan Portal POS cocok untuk toko ritel, jasa, dan katalog SKU umum.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3_q">Apakah wajib beli mesin kasir khusus?</summary>
+              <p data-i18n="faq3_a">Tidak wajib. Kedua sistem berjalan langsung lewat browser di tablet Android, iPad, laptop, maupun HP yang sudah ada di outletmu.</p>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- PORTFOLIO / DUASAKU PASSIVE SHOWCASE -->
+      <!-- PORTFOLIO & ACTIVE TENANTS SHOWCASE -->
       <section class="section" id="portofolio">
         <div class="wrap">
           <div class="portfolio-banner">
-            <img class="radial-edge-motif radial-banner" src="assets/bfn-icon.png" alt="" aria-hidden="true" />
+            <img class="radial-edge-motif radial-banner" src="assets/bfn-icon.webp" alt="" aria-hidden="true" loading="lazy" />
             <div class="portfolio-copy">
-              <span class="section-kicker">KARYA &amp; PORTOFOLIO LAIN</span>
-              <h2>DuaSaku — Aplikasi Keuangan Pasangan (Android)</h2>
-              <p>
+              <span class="section-kicker" data-i18n="port_kicker">KARYA &amp; PORTOFOLIO LAIN</span>
+              <h2 data-i18n="port_title">DuaSaku — Aplikasi Keuangan Pasangan (Android)</h2>
+              <p data-i18n="port_desc">
                 Selain sistem UMKM, tim BFN juga merancang <strong>DuaSaku</strong>: aplikasi pencatat keuangan bersama untuk pasangan (anggaran, tagihan rutin, dan scan struk). Saat ini berstatus <em>prerelease showcase</em> sebagai bukti standar kualitas desain &amp; rekayasa produk mobile kami.
               </p>
               <div class="portfolio-links">
@@ -508,28 +675,75 @@
                   href="https://instagram.com/bfnconsulting.id"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="port_cta_ig"
                 >
                   Ikuti Update di @bfnconsulting.id
                 </a>
                 <a
                   class="btn btn-ghost btn-sm"
-                  href="https://gastro-cashier.vercel.app"
+                  href="https://gastro-cashier.vercel.app/?tenant=restopro"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-i18n="port_cta_fobe"
                 >
-                  Lihat Demo Gastro Cashier →
+                  Lihat Demo FoBe (RestoPro) →
+                </a>
+                <a
+                  class="btn btn-ghost btn-sm"
+                  href="https://portalpos.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="port_cta_pos"
+                >
+                  Lihat Demo Portal POS →
                 </a>
               </div>
             </div>
             <div class="portfolio-badge-card">
               <span class="portfolio-icon-wrap">
-                <img src="assets/bfn-icon.png" alt="BFN Icon" width="44" height="44" />
+                <img src="assets/bfn-icon.webp" alt="BFN Icon" width="44" height="44" loading="lazy" />
               </span>
               <div>
                 <strong>BFN Product Lab</strong>
-                <span>Dibangun untuk praktis, bukan cuma keren di slide.</span>
+                <span data-i18n="port_lab_sub">Dibangun untuk praktis, bukan cuma keren di slide.</span>
               </div>
             </div>
+          </div>
+
+          <!-- Contoh Tenant Aktif / Social Proof -->
+          <div class="tenant-grid" aria-label="Contoh Tenant Aktif">
+            <article class="card tenant-card">
+              <div class="tenant-card-top">
+                <h3>RestoPro</h3>
+                <span class="chip chip-mint">Pro · v1.1.1</span>
+              </div>
+              <p data-i18n="tenant1_desc">Tenant demo lengkap FoBe dengan layar dapur (KDS), multi-meja, dan rekap harian otomatis.</p>
+              <a class="btn btn-ghost btn-sm" href="https://gastro-cashier.vercel.app/?tenant=restopro" target="_blank" rel="noopener noreferrer">
+                gastro-cashier.vercel.app/?tenant=restopro →
+              </a>
+            </article>
+
+            <article class="card tenant-card">
+              <div class="tenant-card-top">
+                <h3>Tergeprek &amp; Resto Nusantara</h3>
+                <span class="chip chip-neutral">Free · Live</span>
+              </div>
+              <p data-i18n="tenant2_desc">Implementasi tenant F&amp;B aktif di lingkungan produksi untuk pencatatan order cepat.</p>
+              <a class="btn btn-ghost btn-sm" href="https://gastro-cashier.vercel.app/?tenant=tergeprek" target="_blank" rel="noopener noreferrer">
+                gastro-cashier.vercel.app/?tenant=tergeprek →
+              </a>
+            </article>
+
+            <article class="card tenant-card">
+              <div class="tenant-card-top">
+                <h3>Portal POS Production</h3>
+                <span class="chip chip-mint">POS · v1.0.1</span>
+              </div>
+              <p data-i18n="tenant3_desc">Sistem kasir ritel &amp; jasa aktif untuk katalog SKU, cetak struk, dan kontrol shift kasir.</p>
+              <a class="btn btn-ghost btn-sm" href="https://portalpos.vercel.app" target="_blank" rel="noopener noreferrer">
+                portalpos.vercel.app →
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -543,7 +757,7 @@
               Bingung mulai dari mana? Ceritakan kondisi usahamu.
             </h2>
             <p class="section-sub" data-i18n="audit_sub">
-              Isi form singkat ini—sistem kami akan merangkum rekomendasi paket yang paling pas, lalu kamu bisa langsung kirim hasilnya ke WhatsApp BFN.
+              Isi form singkat ini—data usahamu langsung tercatat untuk tim BFN, lalu kamu bisa lanjut DM ke Instagram @bfnconsulting.id.
             </p>
 
             <div class="direct-channels">
@@ -553,10 +767,10 @@
                 data-wa-msg="Halo BFN! Saya mau konsultasi cepat soal sistem usaha saya."
                 href="#audit"
               >
-                <span class="channel-icon is-wa" aria-hidden="true">WA</span>
+                <span class="channel-icon is-wa" aria-hidden="true">IG</span>
                 <div>
-                  <strong>WhatsApp Resmi BFN</strong>
-                  <span>Respon cepat di jam kerja · Langsung ke tim</span>
+                  <strong data-i18n="chan_wa_t">DM Instagram Resmi BFN</strong>
+                  <span data-i18n="chan_wa_d">Respon cepat di jam kerja · @bfnconsulting.id</span>
                 </div>
               </a>
 
@@ -568,8 +782,8 @@
               >
                 <span class="channel-icon is-ig" aria-hidden="true">IG</span>
                 <div>
-                  <strong>Instagram @bfnconsulting.id</strong>
-                  <span>Tips harian AI &amp; otomasi praktis untuk UMKM</span>
+                  <strong data-i18n="chan_ig_t">Instagram @bfnconsulting.id</strong>
+                  <span data-i18n="chan_ig_d">Tips harian AI &amp; otomasi praktis untuk UMKM</span>
                 </div>
               </a>
             </div>
@@ -577,17 +791,17 @@
 
           <form class="card audit-form" id="audit-form" novalidate>
             <div class="form-row">
-              <label for="biz-name">Nama Kamu / Nama Usaha</label>
+              <label for="biz-name" data-i18n="form_name_l">Nama Kamu / Nama Usaha</label>
               <input id="biz-name" name="biz_name" type="text" placeholder="Contoh: Raka — Kopi Senja" required />
             </div>
 
             <div class="form-row">
-              <label for="biz-wa">Nomor WhatsApp Aktif</label>
-              <input id="biz-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="0812 xxxx xxxx" required />
+              <label for="biz-wa" data-i18n="form_wa_l">Nomor WhatsApp Aktif</label>
+              <input id="biz-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="0812 xxxx xxxx / 62812..." required />
             </div>
 
             <div class="form-row">
-              <label for="biz-type">Jenis Usaha</label>
+              <label for="biz-type" data-i18n="form_type_l">Jenis Usaha</label>
               <select id="biz-type" name="biz_type">
                 <option value="F&B (Kafe / Resto / Warung / Booth)">F&amp;B (Kafe / Resto / Warung / Booth)</option>
                 <option value="Ritel / Toko / Jasa">Ritel / Toko / Jasa</option>
@@ -597,7 +811,7 @@
             </div>
 
             <div class="form-row">
-              <label for="biz-pain">Masalah Paling Bikin Pusing Sekarang</label>
+              <label for="biz-pain" data-i18n="form_pain_l">Masalah Paling Bikin Pusing Sekarang</label>
               <textarea
                 id="biz-pain"
                 name="pain"
@@ -608,14 +822,35 @@
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary btn-full btn-lg">
-                Kirim &amp; Lanjut ke WhatsApp
+              <button type="submit" class="btn btn-primary btn-full btn-lg" data-i18n="form_submit">
+                Kirim &amp; Lanjut ke Instagram
               </button>
-              <p class="form-hint" id="form-status" role="status" aria-live="polite">
+              <p class="form-hint" id="form-status" role="status" aria-live="polite" data-i18n="form_hint">
                 Gratis cek kecocokan. Tanpa spam.
               </p>
             </div>
           </form>
+        </div>
+      </section>
+
+      <!-- LEGAL: PRIVACY POLICY & TERMS -->
+      <section class="section" id="legal">
+        <div class="wrap">
+          <div class="legal-grid">
+            <article class="card legal-card" id="privacy-policy">
+              <h3 data-i18n="legal_priv_t">Privacy Policy</h3>
+              <p data-i18n="legal_priv_d">
+                Data yang Anda kirim melalui formulir audit (nama/usaha, nomor WhatsApp, jenis usaha, kendala, serta parameter UTM) hanya digunakan tim BFN Consulting untuk menindaklanjuti konsultasi dan setup sistem Anda. Kami tidak menjual atau membagikan data Anda ke pihak ketiga di luar kebutuhan operasional layanan.
+              </p>
+            </article>
+
+            <article class="card legal-card" id="terms-conditions">
+              <h3 data-i18n="legal_terms_t">Terms &amp; Conditions</h3>
+              <p data-i18n="legal_terms_d">
+                Paket Pilot 30 Hari berlaku untuk 1 outlet dengan pendampingan setup awal sesuai ruang lingkup yang disepakati. Langganan bulanan dapat dihentikan kapan saja sebelum periode berikutnya tanpa penalti, dan data transaksi tetap menjadi milik pemilik usaha.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
@@ -624,9 +859,12 @@
     <footer class="footer">
       <div class="wrap footer-inner">
         <div class="footer-brand">
-          <img class="footer-logo-wide" src="assets/bfn-logo-wide.png" alt="BFN Consulting" height="26" />
+          <img class="footer-logo-wide" src="assets/bfn-logo-wide.webp" alt="BFN Consulting" height="26" loading="lazy" />
           <div>
             <span>Beyond Frame NextGen Corp · Partner Digital UMKM</span>
+            <div class="footer-contact">
+              <span data-i18n="footer_contact">Kontak Resmi: hello@bfnconsulting.id · Jam Kerja Senin–Sabtu 09.00–17.00 WIB</span>
+            </div>
           </div>
         </div>
 
@@ -636,7 +874,7 @@
             data-wa-msg="Halo BFN! Saya mau tanya soal layanan BFN."
             href="#audit"
           >
-            WhatsApp
+            DM Instagram
           </a>
           <a
             href="https://instagram.com/bfnconsulting.id"
@@ -646,12 +884,21 @@
             Instagram (@bfnconsulting.id)
           </a>
           <a
-            href="https://gastro-cashier.vercel.app"
+            href="https://gastro-cashier.vercel.app/?tenant=restopro"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Gastro Cashier
+            FoBe Demo
           </a>
+          <a
+            href="https://portalpos.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Portal POS
+          </a>
+          <a href="#privacy-policy" data-i18n="legal_priv_t">Privacy Policy</a>
+          <a href="#terms-conditions" data-i18n="legal_terms_t">Terms &amp; Conditions</a>
         </div>
       </div>
     </footer>

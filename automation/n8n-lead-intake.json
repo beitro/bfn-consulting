@@ -46,19 +46,19 @@
             {
               "id": "field-lead-id",
               "name": "lead_id",
-              "value": "={{ 'DIN-' + ($execution.id || 'RUN') + '-' + Date.now().toString(36).toUpperCase() }}",
+              "value": "={{ String($json.body?.lead_id ?? $json.lead_id ?? ('BFN-' + ($execution.id || 'RUN') + '-' + Date.now().toString(36).toUpperCase())).trim() }}",
               "type": "string"
             },
             {
               "id": "field-submitted-at",
               "name": "submitted_at",
-              "value": "={{ $now.toISO() }}",
+              "value": "={{ $json.body?.submitted_at ?? $json.submitted_at ?? $now.toISO() }}",
               "type": "string"
             },
             {
               "id": "field-full-name",
               "name": "full_name",
-              "value": "={{ String($json.body?.full_name ?? $json.body?.name ?? $json.full_name ?? $json.name ?? 'Prospek Baru').trim() }}",
+              "value": "={{ String($json.body?.full_name ?? $json.body?.bizName ?? $json.body?.biz_name ?? $json.body?.name ?? $json.full_name ?? $json.bizName ?? $json.name ?? 'Prospek Baru').trim() }}",
               "type": "string"
             },
             {
@@ -70,13 +70,13 @@
             {
               "id": "field-whatsapp",
               "name": "whatsapp",
-              "value": "={{ String($json.body?.whatsapp ?? $json.body?.phone ?? $json.whatsapp ?? $json.phone ?? '').replace(/[^0-9+]/g, '').replace(/^0/, '+62') }}",
+              "value": "={{ (() => { const d = String($json.body?.whatsapp ?? $json.body?.phone ?? $json.whatsapp ?? $json.phone ?? '').replace(/[^0-9+]/g, ''); if (!d) return ''; if (d.startsWith('+')) return d; if (d.startsWith('62')) return '+' + d; if (d.startsWith('0')) return '+62' + d.slice(1); return '+62' + d; })() }}",
               "type": "string"
             },
             {
               "id": "field-company-name",
               "name": "company_name",
-              "value": "={{ String($json.body?.company_name ?? $json.body?.company ?? $json.company_name ?? $json.company ?? 'Individu / Solo').trim() }}",
+              "value": "={{ String($json.body?.company_name ?? $json.body?.bizName ?? $json.body?.biz_name ?? $json.body?.company ?? $json.company_name ?? $json.bizName ?? $json.company ?? 'Individu / Solo').trim() }}",
               "type": "string"
             },
             {
@@ -94,7 +94,7 @@
             {
               "id": "field-segment-tier",
               "name": "segment_tier",
-              "value": "={{ (() => { const seg = String($json.body?.segment ?? $json.body?.company_size ?? $json.segment ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 1); const size = Number.isFinite(team) && team > 0 ? team : 1; if (seg.includes('enterprise') || seg.includes('korporasi') || size >= 250) return 'Enterprise'; if (seg.includes('mid') || seg.includes('pt') || seg.includes('scale') || size >= 30) return 'PT / Mid-Market'; if (seg.includes('umkm') || seg.includes('cv') || size >= 5) return 'UMKM / CV'; if (seg.includes('yayasan') || seg.includes('institusi') || seg.includes('pendidikan')) return 'Yayasan / Institusi'; if (seg.includes('exec') || seg.includes('direktur') || seg.includes('c-level')) return 'Executive'; return 'Solo Founder'; })() }}",
+              "value": "={{ (() => { const seg = String($json.body?.segment ?? $json.body?.bizType ?? $json.body?.biz_type ?? $json.body?.company_size ?? $json.segment ?? $json.bizType ?? '').toLowerCase(); const team = Number($json.body?.team_size ?? $json.team_size ?? 1); const size = Number.isFinite(team) && team > 0 ? team : 1; if (seg.includes('enterprise') || seg.includes('korporasi') || size >= 250) return 'Enterprise'; if (seg.includes('mid') || seg.includes('pt') || seg.includes('scale') || size >= 30) return 'PT / Mid-Market'; if (seg.includes('f&b') || seg.includes('kafe') || seg.includes('resto') || seg.includes('warung') || seg.includes('ritel') || seg.includes('toko') || seg.includes('kantor') || seg.includes('agensi') || seg.includes('umkm') || seg.includes('cv') || seg.includes('lainnya') || size >= 5) return 'UMKM / CV'; if (seg.includes('yayasan') || seg.includes('institusi') || seg.includes('pendidikan')) return 'Yayasan / Institusi'; if (seg.includes('exec') || seg.includes('direktur') || seg.includes('c-level')) return 'Executive'; return 'Solo Founder'; })() }}",
               "type": "string"
             },
             {
@@ -112,7 +112,7 @@
             {
               "id": "field-primary-bottleneck",
               "name": "primary_bottleneck",
-              "value": "={{ String($json.body?.primary_bottleneck ?? $json.body?.pain_point ?? $json.primary_bottleneck ?? 'Proses manual & visibilitas operasional').trim() }}",
+              "value": "={{ String($json.body?.primary_bottleneck ?? $json.body?.pain ?? $json.body?.pain_point ?? $json.primary_bottleneck ?? $json.pain ?? 'Proses manual & visibilitas operasional').trim() }}",
               "type": "string"
             },
             {
@@ -142,7 +142,37 @@
             {
               "id": "field-source-url",
               "name": "source_url",
-              "value": "={{ String($json.body?.source_url ?? $json.source_url ?? 'https://dynamicadvisory.example/diagnostic').trim() }}",
+              "value": "={{ String($json.body?.referrer ?? $json.body?.source_url ?? $json.referrer ?? $json.source_url ?? 'https://bfnconsulting.id').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-utm-source",
+              "name": "utm_source",
+              "value": "={{ String($json.body?.utm_source ?? $json.utm_source ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-utm-campaign",
+              "name": "utm_campaign",
+              "value": "={{ String($json.body?.utm_campaign ?? $json.utm_campaign ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-utm-medium",
+              "name": "utm_medium",
+              "value": "={{ String($json.body?.utm_medium ?? $json.utm_medium ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-source",
+              "name": "source",
+              "value": "={{ String($json.body?.source ?? $json.source ?? 'bfn-web-umkm').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "field-lead-status",
+              "name": "lead_status",
+              "value": "={{ String($json.body?.status ?? $json.status ?? 'new').trim() }}",
               "type": "string"
             }
           ]
