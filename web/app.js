@@ -52,7 +52,7 @@ const I18N = {
     prod_fobe_desc:
       'Khusus kafe, resto, warung, dan booth minuman. Kasir offline-first, layar dapur (KDS) real-time, stok resep (BOM/FEFO), dan laporan otomatis ke Telegram <code>@Gastro_ceobot</code>.',
     prod_fobe_guide:
-      '<strong>Panduan Coba Cepat:</strong> Buka demo tenant <code>restopro</code>, pilih menu &amp; meja, lalu cek alur pesanan sampai layar dapur tanpa perlu install aplikasi.',
+      '<strong>Panduan Pratinjau Demo:</strong> Buka mode pratinjau terkunci FoBe untuk melihat tampilan kasir, denah meja, dan layar dapur langsung dari browser tanpa perlu install aplikasi.',
     prod_fobe_demo: 'Coba Demo FoBe (RestoPro) →',
     prod_see_pkg: 'Lihat Paket',
     prod_pos_badge: 'Ritel &amp; Jasa · Live v1.0.1',
@@ -219,7 +219,7 @@ const I18N = {
     prod_fobe_desc:
       'Built for cafes, restaurants, and beverage booths. Offline-first POS, real-time Kitchen Display (KDS), recipe stock (BOM/FEFO), and automated Telegram reports via <code>@Gastro_ceobot</code>.',
     prod_fobe_guide:
-      '<strong>Quick Try Guide:</strong> Open the <code>restopro</code> demo tenant, pick menu items &amp; a table, and watch orders sync to the kitchen display in your browser.',
+      '<strong>Demo Preview Guide:</strong> Open FoBe\'s locked preview mode to inspect the cashier, floor plan, and kitchen display layout directly in your browser without installing anything.',
     prod_fobe_demo: 'Try FoBe Demo (RestoPro) →',
     prod_see_pkg: 'View Plans',
     prod_pos_badge: 'Retail &amp; Services · Live v1.0.1',
