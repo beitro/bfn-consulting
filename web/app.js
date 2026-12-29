@@ -47,7 +47,7 @@ const I18N = {
     sol_title: 'Satu sistem kasir &amp; otomasi yang langsung jalan di outletmu.',
     sol_sub:
       'Kami nggak cuma kasih link aplikasi lalu lepas tangan. Tim BFN bantu setup menu, dapur, sampai tim kasirmu lancar pakai.',
-    prod_fobe_badge: 'F&amp;B · Live v1.1.1',
+    prod_fobe_badge: 'F&amp;B · Live v1.1.4',
     prod_fobe_title: 'FoBe — Gastro Cashier',
     prod_fobe_desc:
       'Khusus kafe, resto, warung, dan booth minuman. Kasir offline-first, layar dapur (KDS) real-time, stok resep (BOM/FEFO), dan laporan otomatis ke Telegram <code>@Gastro_ceobot</code>.',
@@ -125,7 +125,7 @@ const I18N = {
     pkg3_li3: 'Panduan pemakaian sederhana untuk tim operasional',
     pkg3_li4: 'Tanpa kontrak vendor lock-in yang mengikat',
     pkg3_cta: 'Diskusi Kebutuhan di Instagram',
-    tbl_col_tier: 'Paket FoBe (v1.1.1)',
+    tbl_col_tier: 'Paket FoBe (v1.1.4)',
     tbl_col_fitur: 'Fokus Fitur',
     tbl_col_status: 'Status Live',
     tbl_col_harga: 'Biaya',
@@ -214,7 +214,7 @@ const I18N = {
     sol_title: 'One POS &amp; automation system set up live for your outlet.',
     sol_sub:
       'We do not just hand you a login link and disappear. BFN sets up your menu, kitchen screen, and trains your cashiers.',
-    prod_fobe_badge: 'F&amp;B · Live v1.1.1',
+    prod_fobe_badge: 'F&amp;B · Live v1.1.4',
     prod_fobe_title: 'FoBe — Gastro Cashier',
     prod_fobe_desc:
       'Built for cafes, restaurants, and beverage booths. Offline-first POS, real-time Kitchen Display (KDS), recipe stock (BOM/FEFO), and automated Telegram reports via <code>@Gastro_ceobot</code>.',
@@ -292,7 +292,7 @@ const I18N = {
     pkg3_li3: 'Plain-language guide for your operational team',
     pkg3_li4: 'Zero restrictive vendor lock-in contracts',
     pkg3_cta: 'Discuss Scope on Instagram',
-    tbl_col_tier: 'FoBe Plan (v1.1.1)',
+    tbl_col_tier: 'FoBe Plan (v1.1.4)',
     tbl_col_fitur: 'Key Focus',
     tbl_col_status: 'Live Status',
     tbl_col_harga: 'Price',
